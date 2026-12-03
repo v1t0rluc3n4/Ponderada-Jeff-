@@ -1,0 +1,332 @@
+{
+  "protocolo": {
+    "origem": "Adaptacao complementar ao HTML; starter correspondente nao fornecido",
+    "matricula": "A2025.1A.0278",
+    "variante": {
+      "matricula": "202510278",
+      "gap": 5,
+      "k": 2,
+      "semente": 509672
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "dados": "Mesmos conjuntos abm.conjuntos da versao original",
+    "posicao": "Vetores fixos N(0,1), sorteados apos a camada de entrada",
+    "leitura": "Token k+1 acrescentado ao fim; escalar usa ids+1",
+    "hiperparametros": {
+      "d_modelo": 32,
+      "cabecas": 2,
+      "camadas": 2,
+      "d_ff": 64,
+      "rnn_oculto": 96,
+      "epocas": 30,
+      "lr": 0.003,
+      "lote": 128
+    },
+    "controle": "Vizinho anterior do alvo; posterior quando alvo=0",
+    "distancia": "Ate o token final de leitura; duas metades por ordenacao estavel"
+  },
+  "dados": {
+    "comprimento": 16,
+    "comprimento_com_leitura": 17,
+    "teste": 2000,
+    "teste_sem_repeticao": 1957,
+    "fracao_no_treino": 0.021499999999999964,
+    "maioria": 0.61
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "completo": {
+        "acc": 1.0,
+        "params": 17346,
+        "perda_final": 4.9079386590165085e-06,
+        "acc_sem_repeticao": 1.0,
+        "atencao": [
+          {
+            "letras_para_m": [
+              0.12053907662630081,
+              0.18264663219451904
+            ],
+            "m_para_alvo": [
+              0.032835427671670914,
+              0.028737368062138557
+            ],
+            "leitura_para_m": [
+              0.06694876402616501,
+              0.036616843193769455
+            ],
+            "leitura_para_alvo": [
+              0.08214402943849564,
+              0.09253855794668198
+            ]
+          },
+          {
+            "letras_para_m": [
+              0.026436882093548775,
+              0.01876431331038475
+            ],
+            "m_para_alvo": [
+              0.767816424369812,
+              0.6518285870552063
+            ],
+            "leitura_para_m": [
+              0.003434003796428442,
+              0.00032738386653363705
+            ],
+            "leitura_para_alvo": [
+              0.9710192084312439,
+              0.9897896647453308
+            ]
+          }
+        ],
+        "uniforme": 0.058823529411764705,
+        "troca_alvo_muda": 1.0,
+        "troca_alvo_segue": 1.0,
+        "troca_controle_muda": 0.0
+      },
+      "sem_posicao": {
+        "acc": 0.602,
+        "params": 17346,
+        "perda_final": 0.6590866613388061,
+        "acc_sem_repeticao": 0.599898,
+        "concordancia_maioria": 0.806
+      },
+      "escala_01": {
+        "acc": 0.6185,
+        "params": 17346,
+        "perda_final": 0.6517999086380005,
+        "acc_sem_repeticao": 0.615738
+      },
+      "escalar": {
+        "acc": 0.847,
+        "params": 17282,
+        "perda_final": 0.2791113102436066,
+        "acc_sem_repeticao": 0.848748
+      },
+      "rnn": {
+        "acc": 1.0,
+        "params": 12802,
+        "perda_final": 1.7406818529707378e-05,
+        "acc_sem_repeticao": 1.0
+      },
+      "transformer_longo": {
+        "acc": 0.5915,
+        "params": 17346,
+        "perda_final": 0.6129124565124512
+      },
+      "rnn_longo": {
+        "acc": 0.476,
+        "params": 12802,
+        "perda_final": 0.6954932131767273,
+        "metade_perto": 0.494,
+        "metade_longe": 0.458,
+        "n_por_metade": [
+          1000,
+          1000
+        ]
+      },
+      "posicoes_restritas": {
+        "acc": 0.7725,
+        "params": 17346,
+        "perda_final": 6.545581545651657e-06,
+        "acc_sem_repeticao": 0.774144,
+        "teste_vistas": 1.0,
+        "teste_nao_vistas": 0.508
+      }
+    },
+    {
+      "seed": 1,
+      "completo": {
+        "acc": 1.0,
+        "params": 17346,
+        "perda_final": 1.043086172285257e-05,
+        "acc_sem_repeticao": 1.0,
+        "atencao": [
+          {
+            "letras_para_m": [
+              0.13972513377666473,
+              0.09031066298484802
+            ],
+            "m_para_alvo": [
+              0.06404875963926315,
+              0.1974521279335022
+            ],
+            "leitura_para_m": [
+              0.09655871242284775,
+              0.08927802741527557
+            ],
+            "leitura_para_alvo": [
+              0.078417107462883,
+              0.07629397511482239
+            ]
+          },
+          {
+            "letras_para_m": [
+              0.20571410655975342,
+              0.20325925946235657
+            ],
+            "m_para_alvo": [
+              0.23531848192214966,
+              0.3609783947467804
+            ],
+            "leitura_para_m": [
+              0.21706336736679077,
+              0.19693198800086975
+            ],
+            "leitura_para_alvo": [
+              0.6864044070243835,
+              0.7108864188194275
+            ]
+          }
+        ],
+        "uniforme": 0.058823529411764705,
+        "troca_alvo_muda": 1.0,
+        "troca_alvo_segue": 1.0,
+        "troca_controle_muda": 0.0005
+      },
+      "sem_posicao": {
+        "acc": 0.61,
+        "params": 17346,
+        "perda_final": 0.6597266359329224,
+        "acc_sem_repeticao": 0.607052,
+        "concordancia_maioria": 1.0
+      },
+      "escala_01": {
+        "acc": 0.607,
+        "params": 17346,
+        "perda_final": 0.6487522492408753,
+        "acc_sem_repeticao": 0.605008
+      },
+      "escalar": {
+        "acc": 1.0,
+        "params": 17282,
+        "perda_final": 2.834586652170401e-05,
+        "acc_sem_repeticao": 1.0
+      },
+      "rnn": {
+        "acc": 1.0,
+        "params": 12802,
+        "perda_final": 6.156997301150113e-05,
+        "acc_sem_repeticao": 1.0
+      },
+      "transformer_longo": {
+        "acc": 0.999,
+        "params": 17346,
+        "perda_final": 0.002141580399591476
+      },
+      "rnn_longo": {
+        "acc": 0.4975,
+        "params": 12802,
+        "perda_final": 0.6987169351577759,
+        "metade_perto": 0.518,
+        "metade_longe": 0.477,
+        "n_por_metade": [
+          1000,
+          1000
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "completo": {
+        "acc": 1.0,
+        "params": 17346,
+        "perda_final": 8.279005087388213e-06,
+        "acc_sem_repeticao": 1.0,
+        "atencao": [
+          {
+            "letras_para_m": [
+              0.2705097496509552,
+              0.14052428305149078
+            ],
+            "m_para_alvo": [
+              0.19329236447811127,
+              0.2689734399318695
+            ],
+            "leitura_para_m": [
+              0.04568031430244446,
+              0.03487259894609451
+            ],
+            "leitura_para_alvo": [
+              0.08045869320631027,
+              0.07717115432024002
+            ]
+          },
+          {
+            "letras_para_m": [
+              0.2991911768913269,
+              0.39011335372924805
+            ],
+            "m_para_alvo": [
+              0.19461996853351593,
+              0.10051402449607849
+            ],
+            "leitura_para_m": [
+              0.36681440472602844,
+              0.382131963968277
+            ],
+            "leitura_para_alvo": [
+              0.6326177716255188,
+              0.5284761786460876
+            ]
+          }
+        ],
+        "uniforme": 0.058823529411764705,
+        "troca_alvo_muda": 1.0,
+        "troca_alvo_segue": 1.0,
+        "troca_controle_muda": 0.0
+      },
+      "sem_posicao": {
+        "acc": 0.61,
+        "params": 17346,
+        "perda_final": 0.6599152455329895,
+        "acc_sem_repeticao": 0.607052,
+        "concordancia_maioria": 1.0
+      },
+      "escala_01": {
+        "acc": 0.6165,
+        "params": 17346,
+        "perda_final": 0.6462677445411682,
+        "acc_sem_repeticao": 0.615227
+      },
+      "escalar": {
+        "acc": 0.814,
+        "params": 17282,
+        "perda_final": 0.33559172677993776,
+        "acc_sem_repeticao": 0.815023
+      },
+      "rnn": {
+        "acc": 1.0,
+        "params": 12802,
+        "perda_final": 3.385482236626558e-05,
+        "acc_sem_repeticao": 1.0
+      },
+      "transformer_longo": {
+        "acc": 0.8725,
+        "params": 17346,
+        "perda_final": 0.1616980323791504
+      },
+      "rnn_longo": {
+        "acc": 0.4995,
+        "params": 12802,
+        "perda_final": 0.6942018384933472,
+        "metade_perto": 0.516,
+        "metade_longe": 0.483,
+        "n_por_metade": [
+          1000,
+          1000
+        ]
+      }
+    }
+  ],
+  "ambiente": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "threads": 2,
+    "minutos": 7.55
+  }
+}
