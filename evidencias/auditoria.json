@@ -1,0 +1,46 @@
+{
+  "referencia": "ponderada-abm-implementado.zip",
+  "arquivos": {
+    "abm.py": {
+      "conteudo_identico_ao_zip": true,
+      "sha256_entregue": "ca7131e2fb66bbf8b7b4371be53d2717c4defec11b676b13cacdbe0d4aaf184c",
+      "bytes_identicos": true
+    },
+    "modelo.py": {
+      "conteudo_identico_ao_zip": true,
+      "sha256_entregue": "80103bfa1921bfdc4afa4f984c3b0eafe0441152f451b47bf2dd9302941e03f6",
+      "bytes_identicos": true
+    },
+    "analise.py": {
+      "conteudo_identico_ao_zip": true,
+      "sha256_entregue": "13a34d10758490832b18332826cf02aa02f41f1bf07516c6b03cde56eb610b78",
+      "bytes_identicos": true
+    },
+    "testes/conftest.py": {
+      "conteudo_identico_ao_zip": true,
+      "sha256_entregue": "f33902d175ca95698750a28d0a698e46d5a7b2a4669cd814b90e09f7b9bd01bf",
+      "bytes_identicos": true
+    },
+    "testes/test_modelo.py": {
+      "conteudo_identico_ao_zip": true,
+      "sha256_entregue": "17e49b4e81a86b2d799d06c0fe46174d51af406835cd54706a92ebfe04d857b8",
+      "bytes_identicos": true
+    },
+    "testes/test_analise.py": {
+      "conteudo_identico_ao_zip": true,
+      "sha256_entregue": "a4a0022c675dc53283accf20cd6e123adb460a77b5eb946fac9007993fb82284",
+      "bytes_identicos": true
+    }
+  },
+  "pendencias": [
+    "Confirmar com o professor a aceitacao do formulario adaptado ao starter.",
+    "O ZIP recebido ja estava implementado; nao comprova o estado do starter anterior a ele.",
+    "O criterio cita 21 testes; o ZIP recebido fornece 20. Nao se inventou teste fornecido."
+  ],
+  "testes_fornecidos_no_zip": 20,
+  "notebook_codigo_identico_ao_zip": true,
+  "celulas_executadas_em_ordem": 14,
+  "valores_json_conferidos_com_notebook": 57,
+  "campos_caderno_conferidos_com_json": 47,
+  "mapa_atencao_salvo": true
+}

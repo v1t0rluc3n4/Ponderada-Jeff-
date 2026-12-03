@@ -3,192 +3,151 @@
 **Nome:** Vitor Lopes Lucena  
 **Matrícula:** A2025.1A.0278
 
-## Variante
+A função original `abm.variante` calcula matrícula numérica 202510278, gap 5,
+k=2 (a/b) e semente 509672. O experimento principal usa sequências de 16 posições;
+o longo usa 40. A resposta do Transformer é lida na posição do M.
 
-A função original `abm.variante` extrai 202510278: gap 5, k = 2 (a e b), semente 509672. As sequências têm 16 posições no experimento principal e 40 no experimento longo.
+## Entrega principal
+
+- `modelo.py` e `analise.py`: os cinco TODO implementados, com as interfaces preservadas.
+- `abm.py` e os testes fornecidos: idênticos ao ZIP recebido.
+- `ponderada.ipynb`: código original, 14 células de código executadas em ordem,
+  saídas e mapas de atenção salvos.
+- `resultados.json`: produzido pela última célula dessa execução.
+- `caderno.html` e `caderno.pdf`: versão adaptada ao starter, cujos quadros usam
+  exclusivamente `resultados.json`. O PDF contém seis páginas de atividade e o registro.
+- `evidencias/`: auditoria, resultados dos testes e verificação em ambiente novo.
+
+**Pendência de aceitação:** o formulário original fornecido corresponde a outra
+arquitetura e outros experimentos. O caderno principal foi tecnicamente alinhado
+ao starter, mas não há confirmação do professor de que esta adaptação é aceita.
+O item 13 da avaliação não deve ser declarado aprovado sem essa confirmação ou
+uma versão correspondente fornecida pelo professor.
 
 ## Instalação e testes
 
-```sh
-python -m pip install -r requirements.txt
-python -m pytest testes -q
-```
-
-## Executar os experimentos
-
-```sh
-python -m jupyter notebook ponderada.ipynb
-```
-
-Execute todas as células em ordem e salve o notebook com as saídas. A matrícula já está configurada. Os hiperparâmetros e as sementes do starter foram preservados. A última célula grava `resultados.json`.
-
-## Implementação
-
-- Codificação senoidal com seno nas dimensões pares e cosseno nas ímpares.
-- Atenção com projeções Q/K/V, separação de cabeças, produto escalado, softmax e projeção de saída.
-- Encoder com pré-normalização e duas conexões residuais.
-- Maioria ignorando M e desempate pelo menor id.
-- Trocas independentes no alvo e no controle, sem modificar os dados originais.
-
-Somente os cinco TODO foram implementados nos módulos. `abm.py` e os testes originais foram preservados.
-
-## Estado de validação
-
-Validação local em 03/12/2026 (Windows, Python 3.12.14, PyTorch 2.15.0): **31 testes aprovados**, incluindo o aprendizado de um abM pequeno, três testes do executor e oito verificações da adaptação complementar. `pip check` não encontrou dependências incompatíveis, e `nbformat.validate` validou os dois notebooks.
-
-O notebook completo foi executado em CPU em 2,5 minutos. As 14 células de código
-foram executadas em ordem, sem erros, e salvas com suas saídas e o gráfico de
-atenção. Os códigos das células, hiperparâmetros e sementes foram preservados.
-Os 57 valores de resultados impressos na última célula foram conferidos contra
-`resultados.json` e coincidem.
-
-## Resultados desta execução
-
-| Experimento | Acurácia |
-| --- | ---: |
-| Transformer completo, 16 símbolos | 100% |
-| Sem posição | 61% |
-| Regra da maioria, 16 símbolos | 61% |
-| Treino restrito: teste em posições vistas | 100% |
-| Treino restrito: teste em posições não vistas | 50,45% |
-| Transformer, 40 símbolos | 100% |
-| RNN simples, 40 símbolos | 48,45% |
-| LSTM, 40 símbolos | 100% |
-
-No teste de troca, o Transformer completo seguiu a alteração do alvo em 100%
-das sequências e mudou a resposta em 0% das alterações do controle. Sem posição,
-as previsões coincidiram integralmente com a regra da maioria. O desempenho nas
-posições não vistas ficou próximo do acaso (50%): o acerto no teste principal
-não implica generalização para novas posições. As faixas de distância sem
-amostras aparecem como `null` no JSON, não como acurácia zero.
-
-O caderno HTML fornecido diverge deste starter. Para preencher seus campos, foi
-implementada uma adaptação complementar, descrita abaixo. O original foi
-preservado em `caderno_base.html`; o HTML preenchido informa a assistência de IA,
-sem declarar preenchimento independente.
-
-### Diferenças verificadas entre os materiais
-
-| Item | Caderno HTML fornecido | Notebook e código do ZIP |
-| --- | --- | --- |
-| Posição da resposta | Token de leitura acrescentado ao final | Vetor na posição do M, sem token adicional |
-| Contagem das posições | Exemplos didáticos contam a partir de 1 | Índices dos experimentos contam a partir de 0 |
-| Repetições | Três seeds por configuração | Uma inicialização por configuração, com offsets diferentes |
-| Posição | Descreve posições sorteadas | Codificação senoidal determinística |
-| Teste sem repetição | Solicita acurácia excluindo sequências presentes no treino | Mede a fração repetida; acurácias usam o teste completo |
-| Atenção | Consulta do token de leitura | Consulta do M |
-| Troca de outra letra | Solicita alteração de outra letra | Altera uma posição de controle vizinha do alvo |
-| Distância na RNN | Divide exemplos em duas metades, perto e longe | Agrupa por intervalos fixos de distância |
-| Entrada escalar | Solicita três execuções com projeção de um número | Usa embedding; não contém esse experimento |
-
-Essas diferenças envolvem arquitetura e protocolo experimental. Os campos do
-caderno usam `resultados_caderno.json`, não os números do experimento original
-em `resultados.json`.
-
-### Adaptação complementar do caderno
-
-`modelo_caderno.py` reutiliza os blocos de atenção implementados do zero, acrescenta
-um token de leitura e lê a saída nessa posição. A codificação posicional contém
-vetores fixos sorteados de N(0,1). A versão escalar projeta os ids acrescidos de 1
-por uma camada afim; para k=2, a/b/M/leitura entram como 1/2/3/4.
-
-`experimentos_caderno.py` executa três seeds (0, 1 e 2), mantendo os dados da
-matrícula, 30 épocas, Adam com lr=0,003 e lotes de 128. As seeds inicializam os
-pesos e o embaralhamento; os conjuntos de dados são os mesmos entre execuções.
-O Transformer tem d=32, duas cabeças, dois blocos e FF=64; a RNN usa embedding 32
-e estado oculto 96. As capacidades não são idênticas, portanto os resultados não
-isolam o efeito da arquitetura.
-
-O teste sem repetição exclui as sequências de teste idênticas às de treino. Para
-a RNN longa, os exemplos são ordenados pela distância do alvo ao token de leitura
-e separados em duas metades; empates conservam a ordem original. O teste de troca
-mede separadamente mudança da previsão e acerto do novo símbolo; o controle é
-o vizinho do alvo. O experimento de posições restritas usa a seed 0.
-
-O HTML não fornece todas as especificações do starter correspondente. Assim,
-esta é uma adaptação documentada para completar os experimentos, não uma alegação
-de reprodução exata desse starter ausente. Os exemplos didáticos do caderno
-mantêm as variantes e tabelas fornecidas; os quadros do aluno usam a matrícula.
-
-Para reproduzir:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-caderno.txt
-.\.venv\Scripts\python.exe experimentos_caderno.py
-.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace caderno_experimentos.ipynb
-.\.venv\Scripts\python.exe preencher_caderno.py
-.\.venv\Scripts\python.exe exportar_caderno.py
-```
-
-A exportação usa Microsoft Edge instalado; para Google Chrome, use
-`exportar_caderno.py --canal chrome`. O notebook complementar apresenta o JSON
-da execução real; sua opção `REEXECUTAR = True` repete os treinamentos. O HTML é
-editável e guarda revisões no navegador. Os valores iniciais são identificados
-como pré-carregados com IA; não são gerados registros fictícios de digitação.
-
-As 22 execuções complementares terminaram em 7,55 minutos. O HTML contém 147
-respostas curtas e 10 respostas abertas preenchidas; o PDF tem seis páginas de
-atividade e uma de registro de revisão. Todas as páginas foram inspecionadas
-visualmente. O JSON integral foi conferido contra a saída do notebook complementar.
-
-| Experimento complementar | Seed 0 | Seed 1 | Seed 2 |
-| --- | ---: | ---: | ---: |
-| Transformer completo, teste inédito | 100% | 100% | 100% |
-| RNN, teste inédito | 100% | 100% | 100% |
-| Transformer, entrada escalar | 84,7% | 100% | 81,4% |
-| Transformer, 40 símbolos | 59,15% | 99,9% | 87,25% |
-| RNN, 40 símbolos | 47,6% | 49,75% | 49,95% |
-
-O desempenho varia entre seeds, especialmente nas sequências longas. Esses
-resultados não substituem os do protocolo original e não devem ser misturados.
-
-
-## Execução automática
-
-Com Python instalado, na pasta do projeto:
-
-```sh
-python executar.py
-```
-
-O script para se a instalação, os testes ou a execução falharem. Os dois limites de threads são ajustes de recursos de CPU, não alterações dos hiperparâmetros do modelo.
-
-## Ambiente isolado e execução por etapas
-
-Crie um ambiente local com Python 3.12 e instale as dependências:
+Recomendado: Python 3.12. Na raiz do repositório:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest testes -q
 ```
 
-Para reproduzir as versões utilizadas nesta execução em Windows com Python 3.12,
-use `requirements-lock.txt` no lugar de `requirements.txt`.
+Com o ambiente ativado, o comando equivalente é `python -m pytest testes -q`.
+Em Linux/macOS, use `.venv/bin/python` no lugar de `.\.venv\Scripts\python.exe`.
+`requirements-lock.txt` registra as versões do ambiente Windows utilizado, incluindo
+ferramentas opcionais de exportação. A instalação básica exige apenas `requirements.txt`.
 
-Não é necessário ativar o ambiente. Para executar somente os testes:
+Foram aprovados **31 testes: 20 fornecidos no ZIP e 11 adicionais**, sem falhas ou
+testes ignorados. O checklist recebido menciona 21 testes fornecidos, mas os dois
+arquivos originais contêm 20; nenhum teste foi retirado ou reclassificado como original.
+O teste de aprendizado exige acurácia superior a 90% e passou.
+
+`evidencias/testes.xml` registra a execução local. `evidencias/testes-ambiente-limpo.xml`,
+`evidencias/ambiente-limpo.txt` e `evidencias/dependencias-ambiente-limpo.txt` registram
+os testes em um ambiente novo, instalado somente com `requirements.txt`.
+
+## Executar o notebook
 
 ```powershell
-.\.venv\Scripts\python.exe executar.py --sem-instalar --somente-testes
+.\.venv\Scripts\python.exe -m notebook ponderada.ipynb
 ```
 
-Para executar os testes e depois todos os experimentos:
+Use **Restart Kernel and Run All**, sem alterar matrícula, hiperparâmetros ou
+offsets de sementes, e salve o notebook. Para executar automaticamente:
 
 ```powershell
 .\.venv\Scripts\python.exe executar.py --sem-instalar
 ```
 
-O executor usa o mesmo Python com que foi iniciado e resolve os arquivos pela
-pasta do projeto, mesmo quando chamado de outro diretório. Uma falha nos testes
-interrompe o fluxo antes dos experimentos. Importar `executar` não instala pacotes
-nem inicia treinamentos. A pasta `.venv` não deve ser versionada.
+Sem `--sem-instalar`, o executor instala as dependências antes dos testes. Com
+`--somente-testes`, não inicia os experimentos. Qualquer falha de instalação,
+testes ou execução interrompe o fluxo. Os comandos usam o mesmo interpretador e
+a pasta do projeto, mesmo quando o executor é chamado de outro diretório.
 
-O notebook é executado diretamente com `python -m nbconvert`, sem depender do
-lançador executável do Jupyter. Em ambientes com escrita restrita à pasta do
-projeto, configure os diretórios temporários antes da execução:
+Em ambientes com escrita restrita, configure pastas locais antes da execução:
 
 ```powershell
 $env:JUPYTER_CONFIG_DIR = Join-Path (Get-Location) '.venv\jupyter-config'
 $env:JUPYTER_RUNTIME_DIR = Join-Path (Get-Location) '.venv\jupyter-runtime'
 $env:IPYTHONDIR = Join-Path (Get-Location) '.venv\ipython'
-.\.venv\Scripts\python.exe executar.py --sem-instalar
 ```
+
+## Resultados principais e interpretação
+
+Execução registrada: Python 3.12.14, PyTorch 2.15.0+cpu, 2,5 minutos.
+
+| Condição | Resultado |
+| --- | ---: |
+| Acaso | 50% |
+| Maioria e Transformer sem posição | 61% |
+| Concordância sem posição × maioria | 100% |
+| Transformer completo | 100% |
+| Fração do teste presente no treino | 2,15% |
+| Posições vistas / não vistas após treino restrito | 100% / 50,45% |
+| Escalas 0 / 0,1 / 0,3 / 1 / 3 | 61% / 67,4% / 100% / 100% / 100% |
+| Transformer / RNN / LSTM, 40 posições | 100% / 48,45% / 100% |
+
+Sem posição, o acerto acima do acaso acompanha a maioria, não a localização do
+alvo. No teste principal existe sobreposição entre treino e teste; o starter
+não calcula acurácia excluindo essas repetições. Sequências novas e posições
+novas são condições diferentes, e o desempenho nas posições não vistas ficou
+próximo do acaso.
+
+No teste de troca do modelo completo, `segue_troca=1` significa acertar o novo
+símbolo do alvo; não significa apenas mudar a previsão. `muda_controle=0` mede
+a ausência de mudança quando se troca o vizinho. Os pesos de atenção são evidência
+de distribuição de pesos, não prova isolada de um mecanismo causal.
+
+Os modelos longos foram treinados **do zero com 40 posições**, não extrapolados
+de 16 para 40. As comparações usam mesmos dados e épocas, mas capacidades distintas
+e uma inicialização por condição; não sustentam superioridade universal.
+Grupos sem amostras aparecem como `null`, sem valores inventados.
+
+## Gerar e verificar o caderno principal
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-caderno.txt
+.\.venv\Scripts\python.exe preencher_caderno.py
+.\.venv\Scripts\python.exe exportar_caderno.py
+```
+
+A exportação usa Edge instalado. Para Chrome, acrescente `--canal chrome`.
+O gerador conserva os exercícios teóricos do formulário e substitui seus quadros
+experimentais pelos do starter. Os exemplos com token de leitura são explicitamente
+didáticos; não são atribuídos ao modelo entregue. A matrícula aparece na primeira
+página. O registro contabiliza somente as edições realizadas no navegador.
+
+Auditoria reproduzível (substitua o argumento pelo caminho do ZIP recebido):
+
+```powershell
+.\.venv\Scripts\python.exe auditar_entrega.py --zip ponderada-abm-implementado.zip
+```
+
+O ZIP já estava implementado. A auditoria comprova igualdade com o material
+recebido, mas não comprova o estado de um starter anterior que não foi fornecido.
+Ela também verifica a identidade do código do notebook, ordem de execução,
+57 valores impressos versus JSON, mapas salvos e os 47 valores vinculados ao
+JSON no caderno. O PDF foi exportado e revisado visualmente.
+
+## Experimentos complementares: fora da entrega principal
+
+`modelo_caderno.py`, `experimentos_caderno.py`, `caderno_experimentos.ipynb` e
+`resultados_caderno.json` preservam a adaptação adicional realizada anteriormente:
+token final de leitura, posições aleatórias fixas, entrada escalar e três seeds.
+Esses experimentos não substituem as condições fixas nem fornecem os números
+do PDF principal. Os arquivos `caderno_complementar.html` e
+`caderno_complementar.pdf` são identificados separadamente.
+
+Reprodução opcional:
+
+```powershell
+.\.venv\Scripts\python.exe experimentos_caderno.py
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace caderno_experimentos.ipynb
+.\.venv\Scripts\python.exe preencher_complementar.py
+.\.venv\Scripts\python.exe exportar_caderno.py --nome caderno_complementar
+```
+
+O notebook complementar apresenta o JSON gerado pelo script; `REEXECUTAR=True`
+repete seus treinamentos. Essa opção não altera o notebook original.

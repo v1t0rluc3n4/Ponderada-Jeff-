@@ -7,14 +7,14 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent
 
 
-def exportar(canal='msedge'):
+def exportar(canal='msedge', nome='caderno'):
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=canal, headless=True)
         page = browser.new_page(viewport={'width': 1100, 'height': 1200},
                                 timezone_id='America/Sao_Paulo')
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
-        page.goto((ROOT / 'caderno.html').as_uri())
+        page.goto((ROOT / f'{nome}.html').as_uri())
         page.wait_for_selector('textarea.campo')
         vazios = page.locator('.page .campo').evaluate_all(
             '(campos)=>campos.filter(c=>!c.value.trim()).map(c=>c.dataset.id||c.id)')
@@ -27,7 +27,7 @@ def exportar(canal='msedge'):
         print(medidas)
         if any(m['altura'] > 1122 for m in medidas):
             raise RuntimeError('Uma pagina ultrapassa A4; ajuste o CSS antes de exportar.')
-        page.pdf(path=str(ROOT / 'caderno.pdf'), format='A4',
+        page.pdf(path=str(ROOT / f'{nome}.pdf'), format='A4',
                  print_background=True, prefer_css_page_size=True)
         browser.close()
     return medidas
@@ -36,4 +36,6 @@ def exportar(canal='msedge'):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--canal', default='msedge', choices=['msedge', 'chrome'])
-    exportar(parser.parse_args().canal)
+    parser.add_argument('--nome', default='caderno', choices=['caderno', 'caderno_complementar'])
+    args = parser.parse_args()
+    exportar(args.canal, args.nome)
