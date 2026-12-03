@@ -1,0 +1,133 @@
+{
+  "matricula": "202510278",
+  "variante": {
+    "matricula": "202510278",
+    "gap": 5,
+    "k": 2,
+    "semente": 509672
+  },
+  "hiperparametros": {
+    "d_modelo": 32,
+    "n_cabecas": 2,
+    "n_camadas": 2,
+    "d_ff": 64,
+    "epocas": 30,
+    "lr": 0.003,
+    "tamanho_lote": 128,
+    "rnn_d_oculto": 96,
+    "lstm_d_oculto": 48,
+    "escalas": [
+      0.1,
+      0.3,
+      3.0
+    ]
+  },
+  "dados": {
+    "acaso": 0.5,
+    "regra_maioria_acc": 0.61,
+    "fracao_teste_no_treino": 0.0215
+  },
+  "completo": {
+    "params": 17314,
+    "acc": 1.0,
+    "perda_final": 0.0
+  },
+  "sem_posicao": {
+    "acc": 0.61,
+    "concordancia_com_maioria": 1.0
+  },
+  "escala": {
+    "0.0": 0.61,
+    "0.1": 0.674,
+    "0.3": 1.0,
+    "1.0": 1.0,
+    "3.0": 1.0
+  },
+  "posicoes_nao_vistas": {
+    "corte": 11,
+    "acc_vistas": 1.0,
+    "acc_nao_vistas": 0.5045
+  },
+  "atencao_no_alvo": {
+    "camada0_cabeca0": 0.0972,
+    "camada0_cabeca1": 0.0977,
+    "camada1_cabeca0": 0.518,
+    "camada1_cabeca1": 0.9555,
+    "uniforme": 0.0625
+  },
+  "troca": {
+    "completo": {
+      "segue_troca": 1.0,
+      "muda_controle": 0.0
+    },
+    "sem_posicao": {
+      "segue_troca": 0.6,
+      "muda_controle": 0.221
+    }
+  },
+  "rnn": {
+    "transformer": {
+      "params": 17314,
+      "acc": 1.0,
+      "por_distancia": {
+        "0-4": null,
+        "5-9": 1.0,
+        "10+": 1.0
+      }
+    },
+    "rnn": {
+      "params": 12770,
+      "acc": 1.0,
+      "por_distancia": {
+        "0-4": null,
+        "5-9": 1.0,
+        "10+": 1.0
+      }
+    },
+    "lstm": {
+      "params": 15938,
+      "acc": 1.0,
+      "por_distancia": {
+        "0-4": null,
+        "5-9": 1.0,
+        "10+": 1.0
+      }
+    }
+  },
+  "longo": {
+    "comprimento": 40,
+    "transformer": {
+      "acc": 1.0,
+      "por_distancia": {
+        "0-9": 1.0,
+        "10-19": 1.0,
+        "20-29": 1.0,
+        "30+": 1.0
+      }
+    },
+    "rnn": {
+      "acc": 0.4845,
+      "por_distancia": {
+        "0-9": 0.4791,
+        "10-19": 0.4758,
+        "20-29": 0.4717,
+        "30+": 0.5088
+      }
+    },
+    "lstm": {
+      "acc": 1.0,
+      "por_distancia": {
+        "0-9": 1.0,
+        "10-19": 1.0,
+        "20-29": 1.0,
+        "30+": 1.0
+      }
+    },
+    "regra_maioria_acc": 0.5475
+  },
+  "ambiente": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "minutos": 2.5
+  }
+}

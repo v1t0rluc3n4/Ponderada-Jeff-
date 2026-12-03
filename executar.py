@@ -28,7 +28,7 @@ def main(argv=None):
     if args.somente_testes:
         print('Testes aprovados. Experimentos nao executados.')
         return
-    run('-m', 'jupyter', 'nbconvert', '--to', 'notebook', '--execute', '--inplace',
+    run('-m', 'nbconvert', '--to', 'notebook', '--execute', '--inplace',
         '--ExecutePreprocessor.timeout=3600', 'ponderada.ipynb')
     if not (ROOT / 'resultados.json').is_file():
         raise RuntimeError('Notebook nao gerou resultados.json')

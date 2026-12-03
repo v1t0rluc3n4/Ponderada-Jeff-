@@ -36,3 +36,4 @@ def test_notebook_precisa_gerar_resultados(monkeypatch, tmp_path):
     with pytest.raises(RuntimeError, match='nao gerou resultados.json'):
         executar.main(['--sem-instalar'])
     assert run.call_count == 2
+    assert run.call_args.args[0][:3] == [sys.executable, '-m', 'nbconvert']
