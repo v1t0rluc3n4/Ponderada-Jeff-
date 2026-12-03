@@ -34,13 +34,15 @@ Somente os cinco TODO foram implementados nos módulos. `abm.py` e os testes ori
 
 ## Estado de validação
 
-A sintaxe dos módulos foi validada. Os testes e o notebook ainda NÃO foram executados: o ambiente de preparação não dispõe de PyTorch e não conseguiu acessar o PyPI para instalá-lo. Não há resultados experimentais inventados nem declaração de testes aprovados.
+Validação local em 03/12/2026 (Windows, Python 3.12.14, PyTorch 2.15.0): **23 testes aprovados**, incluindo o aprendizado de um abM pequeno e três testes do executor. `pip check` não encontrou dependências incompatíveis, e `nbformat.validate` validou as 26 células do notebook.
+
+O notebook completo ainda não foi executado; `resultados.json` será gerado na próxima etapa.
 
 O caderno HTML fornecido diverge deste starter: pede três seeds, entrada escalar e token de leitura separado. É necessário confirmar a versão correspondente antes de preencher seus campos. O HTML também contém uma declaração de preenchimento sem IA generativa; não se deve assinar uma declaração que não corresponda ao processo realizado.
 
 ## Checklist antes da entrega
 
-- [ ] Todos os testes aprovados.
+- [x] Todos os testes aprovados (23 testes).
 - [ ] Notebook executado e salvo com todas as saídas.
 - [ ] `resultados.json` gerado pela execução.
 - [ ] Caderno correspondente ao starter conferido e exportado como `caderno.pdf`.
@@ -55,3 +57,29 @@ python executar.py
 ```
 
 O script para se a instalação, os testes ou a execução falharem. Os dois limites de threads são ajustes de recursos de CPU, não alterações dos hiperparâmetros do modelo.
+
+## Ambiente isolado e execução por etapas
+
+Crie um ambiente local com Python 3.12 e instale as dependências:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Não é necessário ativar o ambiente. Para executar somente os testes:
+
+```powershell
+.\.venv\Scripts\python.exe executar.py --sem-instalar --somente-testes
+```
+
+Para executar os testes e depois todos os experimentos:
+
+```powershell
+.\.venv\Scripts\python.exe executar.py --sem-instalar
+```
+
+O executor usa o mesmo Python com que foi iniciado e resolve os arquivos pela
+pasta do projeto, mesmo quando chamado de outro diretório. Uma falha nos testes
+interrompe o fluxo antes dos experimentos. Importar `executar` não instala pacotes
+nem inicia treinamentos. A pasta `.venv` não deve ser versionada.
