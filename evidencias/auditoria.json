@@ -33,14 +33,16 @@
     }
   },
   "pendencias": [
-    "Confirmar com o professor a aceitacao do formulario adaptado ao starter.",
     "O ZIP recebido ja estava implementado; nao comprova o estado do starter anterior a ele.",
     "O criterio cita 21 testes; o ZIP recebido fornece 20. Nao se inventou teste fornecido."
   ],
   "testes_fornecidos_no_zip": 20,
+  "caderno_conferido_com_novo_zip": true,
   "notebook_codigo_identico_ao_zip": true,
   "celulas_executadas_em_ordem": 14,
   "valores_json_conferidos_com_notebook": 57,
-  "campos_caderno_conferidos_com_json": 47,
+  "campos_caderno_conferidos_com_json": 34,
+  "versao_caderno": "2026-12-04",
+  "identificadores_originais_preservados": true,
   "mapa_atencao_salvo": true
 }

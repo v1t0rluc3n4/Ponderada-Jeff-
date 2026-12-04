@@ -1,0 +1,3 @@
+python -m pytest testes -q --junitxml=evidencias/testes.xml
+...................................                                      [100%]
+35 passed in 13.09s

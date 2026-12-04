@@ -4,11 +4,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Transformer no abM - caderno alinhado ao starter</title>
+<title>Transformer no abM - caderno ajustado - Vitor Lopes Lucena</title>
 <style>
 /* Caderno da ponderada da Semana 08, para preencher na tela, em cinco páginas e uma extensão (A4 retrato cada).
-   A versão do aluno sai de ../../../encontros/_atividades/versao_aluno.py. Os números do papel estão conferidos em
-   ../../ferramentas/contas_a_mao.py e, os do modelo, em ../../ferramentas/resultados (variante gap 4, 13 símbolos). */
+   04/12/2026: os quadros “No seu notebook” foram refeitos para o starter entregue (../../starter),
+   que lê a resposta no M, treina uma seed e dá gap e k pela matrícula. Contas à mão e caixas de texto ficaram na mesma
+   ordem, para o aluno.js devolver o que já foi preenchido com a versão anterior.
+   A versão do aluno sai de ../../../encontros/_atividades/versao_aluno.py. */
 :root{--ink:#1f2023;--muted:#6b6f76;--line:#bfc1c7;--soft:#f3f3f5;--brand:#e98a00;--ans:#d11a1a;--paper:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e9ed;color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -52,6 +54,9 @@ th.esq,td.esq{text-align:left}
 .formula{font-size:16px;text-align:center;padding:1mm 0}
 @media screen and (max-width:640px){.duas{grid-template-columns:1fr}.page{padding:8mm 6mm}}
 .prof{display:none}
+.nb td,.nb th{height:auto;padding:2px 3px}
+.nb th{font-size:11.5px}
+.chave{font:10.5px/1.35 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--muted)}
 body.prof-on .prof{display:flex}
 .prof ul{margin:0;padding-left:20px;display:grid;gap:3px}
 .prof table td,.prof table th{font-size:10.5px;height:auto;padding:2px 2px}
@@ -94,36 +99,51 @@ textarea.campo{text-align:left;font-weight:500;line-height:1.45;padding:6px 8px;
   textarea.campo{resize:none;border:0;padding:0;min-height:2.6em;line-height:1.3;font-size:12.5px}
   .page{gap:2.4mm;padding-top:8mm;padding-bottom:6mm}
   .linhas:has(textarea){padding-top:0}
+  /* atividades com registro (a ponderada) são mais densas: um corpo menor para cada página caber numa folha */
+  body[data-registro] .page{font-size:12.5px;gap:2mm;padding:7mm 12mm 5mm}
+  body[data-registro] th,body[data-registro] td{font-size:12px;height:auto;padding:1px 3px}
+  body[data-registro] h1{font-size:21px}
+  body[data-registro] h2{font-size:14.5px}
+  body[data-registro] .caixa:has(.campo){min-height:6mm}
 }
 </style>
-<style>@media print{.page{gap:1.7mm}.cab .grupo{font-size:11px}}</style><style>@media print{.page{gap:1.2mm}.seu{padding:2mm 4mm}.seu p{font-size:12px;line-height:1.35}.cab{flex-wrap:wrap;gap:1mm}.cab>div:first-child{width:100%}.cab .grupo{margin-left:auto}}</style></head>
+<style>@media print{.cab{flex-wrap:wrap;gap:1mm}.cab>div:first-child{width:100%}.cab .grupo{margin-left:auto;font-size:11px}body[data-registro] .page{gap:1.2mm}.seu{padding:2mm 4mm}textarea.campo{font-size:11.5px;line-height:1.3}}</style></head>
 <body data-registro="">
 <div class="bar">
 </div>
 <!-- 1 · SEM POSIÇÃO -->
 <section class="page" id="p1">
 <div class="cab"><div><div class="sub">EC08 · ponderada da Semana 08 · caderno · 1 de 5</div><h1>O que 61% quer dizer?</h1></div><div class="grupo">Nome <span></span></div></div>
-<div class="aviso">Caderno adaptado ao starter recebido. A aceitação deste formulário ainda depende de confirmação do professor. Os quadros usam somente resultados.json; não há seleção de seeds ou substituição por resultados adicionais.</div><p class="nota">Vitor Lopes Lucena · A2025.1A.0278. Variante original: gap 5, k=2 (a/b), semente 509672. Modelo: leitura na posição do M; codificação senoidal; índices a partir de 0. Exemplos teóricos conservam suas próprias variantes e arquiteturas. Métricas são frações de 0 a 1.</p>
-<p>Nos exemplos didáticos 1 e 2: gap 2, comprimento 8, posições contadas a partir de 1. Em a b b a b M a a, o M está na posição 6 e o alvo é a posição 4 (a). O token adicional de leitura pertence aos exemplos do formulário; o modelo do starter lê no M.</p>
+<div class="aviso">Como preencher. Os quadros usam os valores da última célula de ponderada.ipynb, registrados em resultados.json. Cada modelo foi treinado uma vez. O registro final contabiliza as edições realizadas no navegador.</div><p class="nota">Vitor Lopes Lucena · Matrícula A2025.1A.0278 · Caderno ajustado de 04/12/2026.</p>
+<p>O <b>abM</b> da aula de RNN: a resposta é a letra <b>gap</b> posições antes do M. No seu notebook, o modelo dá a resposta no vetor que sai na <b>posição do M</b>. Passos 1 e 2: gap 2, 8 símbolos, só a e b, posições contadas a partir de 1 (no notebook, a partir de 0). Em <span class="seq">a b b a b M a a</span>, o M está na 6 e, duas antes, na 4, está <b>a</b>.</p>
 <h2><span class="n">1</span>Duas sequências com as mesmas letras</h2>
 <table class="compacta">
 <tr><th class="esq">sequência</th><th>posição do M</th><th>resposta</th><th>quantos a</th><th>quantos b</th></tr>
-<tr><th class="esq"><span class="seq">b a b a a M b b</span></th><td><span class="ans" data-id="p1-curto-1" data-resposta="6"></span></td><td><span class="ans" data-id="p1-curto-2" data-resposta="a"></span></td><td><span class="ans" data-id="p1-curto-3" data-resposta="3"></span></td><td><span class="ans" data-id="p1-curto-4" data-resposta="4"></span></td></tr>
-<tr><th class="esq"><span class="seq">a b a b b M a b</span></th><td><span class="ans" data-id="p1-curto-5" data-resposta="6"></span></td><td><span class="ans" data-id="p1-curto-6" data-resposta="b"></span></td><td><span class="ans" data-id="p1-curto-7" data-resposta="3"></span></td><td><span class="ans" data-id="p1-curto-8" data-resposta="4"></span></td></tr>
+<tr><th class="esq"><span class="seq">b a b a a M b b</span></th><td><span class="ans" data-resposta="6"></span></td><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="3"></span></td><td><span class="ans" data-resposta="4"></span></td></tr>
+<tr><th class="esq"><span class="seq">a b a b b M a b</span></th><td><span class="ans" data-resposta="6"></span></td><td><span class="ans" data-resposta="b"></span></td><td><span class="ans" data-resposta="3"></span></td><td><span class="ans" data-resposta="4"></span></td></tr>
 </table>
-<p>Sem codificação de posição, o token de leitura recebe só quais símbolos existem e quantos de cada. Para ele, as duas são <span class="caixa" style="min-width:24mm"><span class="ans" data-id="p1-curto-9" data-resposta="indistinguíveis"></span></span>, e ele acerta no máximo <span class="caixa"><span class="ans" data-id="p1-curto-10" data-resposta="1 de 2"></span></span> das duas.</p>
+<p>Sem codificação de posição, o vetor do M recebe só quais símbolos existem e quantos de cada. Para ele, as duas são <span class="caixa" style="min-width:24mm"><span class="ans" data-resposta="indistinguíveis"></span></span>, e ele acerta no máximo <span class="caixa"><span class="ans" data-resposta="1 de 2"></span></span> das duas.</p>
 <h2><span class="n">2</span>A regra da maioria: responder a letra mais frequente</h2>
 <table class="compacta">
 <tr><th class="esq">sequência</th><th>resposta certa</th><th>quantos a</th><th>quantos b</th><th>maioria</th><th>acertou?</th></tr>
-<tr><th class="esq"><span class="seq">b a b b M a b a</span></th><td><span class="ans" data-id="p1-curto-11" data-resposta="b"></span></td><td><span class="ans" data-id="p1-curto-12" data-resposta="3"></span></td><td><span class="ans" data-id="p1-curto-13" data-resposta="4"></span></td><td><span class="ans" data-id="p1-curto-14" data-resposta="b"></span></td><td><span class="ans" data-id="p1-curto-15" data-resposta="sim"></span></td></tr>
-<tr><th class="esq"><span class="seq">a a M b a b a a</span></th><td><span class="ans" data-id="p1-curto-16" data-resposta="a"></span></td><td><span class="ans" data-id="p1-curto-17" data-resposta="5"></span></td><td><span class="ans" data-id="p1-curto-18" data-resposta="2"></span></td><td><span class="ans" data-id="p1-curto-19" data-resposta="a"></span></td><td><span class="ans" data-id="p1-curto-20" data-resposta="sim"></span></td></tr>
-<tr><th class="esq"><span class="seq">a b a b a b M b</span></th><td><span class="ans" data-id="p1-curto-21" data-resposta="a"></span></td><td><span class="ans" data-id="p1-curto-22" data-resposta="3"></span></td><td><span class="ans" data-id="p1-curto-23" data-resposta="4"></span></td><td><span class="ans" data-id="p1-curto-24" data-resposta="b"></span></td><td><span class="ans" data-id="p1-curto-25" data-resposta="não"></span></td></tr>
+<tr><th class="esq"><span class="seq">b a b b M a b a</span></th><td><span class="ans" data-resposta="b"></span></td><td><span class="ans" data-resposta="3"></span></td><td><span class="ans" data-resposta="4"></span></td><td><span class="ans" data-resposta="b"></span></td><td><span class="ans" data-resposta="sim"></span></td></tr>
+<tr><th class="esq"><span class="seq">a a M b a b a a</span></th><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="5"></span></td><td><span class="ans" data-resposta="2"></span></td><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="sim"></span></td></tr>
+<tr><th class="esq"><span class="seq">a b a b a b M b</span></th><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="3"></span></td><td><span class="ans" data-resposta="4"></span></td><td><span class="ans" data-resposta="b"></span></td><td><span class="ans" data-resposta="não"></span></td></tr>
 </table>
 <h2><span class="n">3</span>Por que a maioria acerta mais da metade?</h2>
 <p>Com 3 letras e o M, a pedida é uma das 3. Se ela é <b>a</b>, as outras duas são aa, ab, ba ou bb, com a mesma chance. A maioria das três:</p>
-<table class="compacta"><tr><th class="esq">outras duas</th><td class="dado">aa</td><td class="dado">ab</td><td class="dado">ba</td><td class="dado">bb</td></tr><tr><th class="esq">maioria</th><td><span class="ans" data-id="p1-curto-26" data-resposta="a"></span></td><td><span class="ans" data-id="p1-curto-27" data-resposta="a"></span></td><td><span class="ans" data-id="p1-curto-28" data-resposta="a"></span></td><td><span class="ans" data-id="p1-curto-29" data-resposta="b"></span></td></tr></table>
-<p>A regra acerta em <span class="caixa"><span class="ans" data-id="p1-curto-30" data-resposta="3"></span></span> de 4 casos. Com as 12 letras da aula de RNN, a letra pedida pesa menos na contagem, e a regra acerta cerca de 61%.</p>
-<div class="seu"><div><span class="tag">Notebook original · resultados.json</span></div><p>Alfabeto: a/b (k=2); comprimento: 16 posições, incluindo M.</p><p>Sem posição: acurácia: <b data-json="sem_posicao/acc">0,61</b>.</p><p>Maioria: acurácia: <b data-json="dados/regra_maioria_acc">0,61</b>.</p><p>Concordância sem posição × maioria: <b data-json="sem_posicao/concordancia_com_maioria">1,0</b>.</p><table class="compacta"><tr><th>Escala senoidal</th><th>0</th><th>0,1</th><th>0,3</th><th>1</th><th>3</th></tr><tr><td>Acurácia</td><td><b data-json="escala/0.0">0,61</b></td><td><b data-json="escala/0.1">0,674</b></td><td><b data-json="escala/0.3">1,0</b></td><td><b data-json="escala/1.0">1,0</b></td><td><b data-json="escala/3.0">1,0</b></td></tr></table><p>Acaso: <b data-json="dados/acaso">0,5</b>. O modelo sem posição coincide com a maioria; acertar acima do acaso não demonstra a regra posicional. As escalas são condições diferentes, não seeds repetidas.</p></div>
+<table class="compacta"><tr><th class="esq">outras duas</th><td class="dado">aa</td><td class="dado">ab</td><td class="dado">ba</td><td class="dado">bb</td></tr><tr><th class="esq">maioria</th><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="b"></span></td></tr></table>
+<p>A regra acerta em <span class="caixa"><span class="ans" data-resposta="3"></span></span> de 4 casos. Com as 12 letras da aula de RNN, a letra pedida pesa menos na contagem, e a regra acerta cerca de 61%.</p>
+<div class="seu">
+<div><span class="tag">No seu notebook</span></div>
+<table class="nb compacta">
+<tr><th>gap</th><th>símbolos (k)</th><th>acaso (1/k)</th><th>regra da maioria</th><th>sem posição (escala 0)</th><th>concordância com a maioria</th><th>escala 0,1</th></tr>
+<tr><td><span class="ans" data-id="nb:variante/gap" data-resposta="5"></span></td><td><span class="ans" data-id="nb:variante/k" data-resposta="2"></span></td><td><span class="ans" data-id="nb:dados/acaso" data-resposta="0,5"></span></td><td><span class="ans" data-id="nb:dados/regra_maioria_acc" data-resposta="0,61"></span></td><td><span class="ans" data-id="nb:sem_posicao/acc" data-resposta="0,61"></span></td><td><span class="ans" data-id="nb:sem_posicao/concordancia_com_maioria" data-resposta="1,0"></span></td><td><span class="ans" data-id="nb:escala/0.1" data-resposta="0,674"></span></td></tr>
+</table>
+<p class="chave">gap e k: seção 0 · dados.acaso · dados.regra_maioria_acc · sem_posicao.acc · sem_posicao.concordancia_com_maioria · escala.0.1</p>
+<p><b>Um colega chegou a 61% sem posição e escreveu: “o modelo aprendeu parte da tarefa”. Com os seus números: o que ele aprendeu? E com a escala 0,1?</b></p>
+<div class="linhas" data-resposta="Sem posição, o modelo acertou 0,61, igual à maioria (0,61), com concordância 1,0. Ele aprendeu a usar a frequência das letras, não a localizar o alvo. Com escala 0,1, o acerto subiu para 0,674, mas ficou abaixo da escala 1 (1,0); a informação de posição ajuda, sem garantir que a regra foi aprendida."><i></i><i></i></div>
+</div>
 </section>
 <!-- 2 · GENERALIZOU? -->
 <section class="page" id="p2">
@@ -131,7 +151,7 @@ textarea.campo{text-align:left;font-weight:500;line-height:1.45;padding:6px 8px;
 <p>Para caber no papel: <b>gap 1 e 4 símbolos</b>. O M pode estar nas posições 2, 3 ou 4, e as outras três posições têm a ou b.</p>
 <div class="exemplo">
 <div><span class="tag">Exemplo resolvido</span>  <b>Quantas sequências existem?</b></div>
-<p>3 posições para o M × 2 × 2 × 2 letras = <b>24</b> sequências. Com 13 símbolos e gap 4, são 9 × 2¹² = 36.864: um treino de 20 mil sequências cobre boa parte delas.</p>
+<p>3 posições para o M × 2 × 2 × 2 letras = <b>24</b> sequências. No notebook, com 16 símbolos, são (16 − gap) × k¹⁵. No menor caso (gap 6, k = 2), 10 × 32.768 = 327.680, e o treino tem 8 mil.</p>
 </div>
 <h2><span class="n">4</span>O teste que já estava no treino</h2>
 <p>O treino tem 12 das 24 sequências:</p>
@@ -143,19 +163,28 @@ textarea.campo{text-align:left;font-weight:500;line-height:1.45;padding:6px 8px;
 <p>O teste sorteou 6, sem olhar o treino. Marque as que já estavam no treino.</p>
 <table>
 <tr><th class="esq">teste</th><td class="dado seq">bMba</td><td class="dado seq">abMb</td><td class="dado seq">bbaM</td><td class="dado seq">aMaa</td><td class="dado seq">baMb</td><td class="dado seq">bbbM</td></tr>
-<tr><th class="esq">estava no treino?</th><td><span class="ans" data-id="p2-curto-1" data-resposta="sim"></span></td><td><span class="ans" data-id="p2-curto-2" data-resposta="não"></span></td><td><span class="ans" data-id="p2-curto-3" data-resposta="sim"></span></td><td><span class="ans" data-id="p2-curto-4" data-resposta="não"></span></td><td><span class="ans" data-id="p2-curto-5" data-resposta="sim"></span></td><td><span class="ans" data-id="p2-curto-6" data-resposta="não"></span></td></tr>
-<tr><th class="esq">resposta certa</th><td><span class="ans" data-id="p2-curto-7" data-resposta="b"></span></td><td><span class="ans" data-id="p2-curto-8" data-resposta="b"></span></td><td><span class="ans" data-id="p2-curto-9" data-resposta="a"></span></td><td><span class="ans" data-id="p2-curto-10" data-resposta="a"></span></td><td><span class="ans" data-id="p2-curto-11" data-resposta="a"></span></td><td><span class="ans" data-id="p2-curto-12" data-resposta="b"></span></td></tr>
+<tr><th class="esq">estava no treino?</th><td><span class="ans" data-resposta="sim"></span></td><td><span class="ans" data-resposta="não"></span></td><td><span class="ans" data-resposta="sim"></span></td><td><span class="ans" data-resposta="não"></span></td><td><span class="ans" data-resposta="sim"></span></td><td><span class="ans" data-resposta="não"></span></td></tr>
+<tr><th class="esq">resposta certa</th><td><span class="ans" data-resposta="b"></span></td><td><span class="ans" data-resposta="b"></span></td><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="a"></span></td><td><span class="ans" data-resposta="b"></span></td></tr>
 </table>
-<p>Um modelo que só decorasse o treino acertaria com certeza <span class="caixa"><span class="ans" data-id="p2-curto-13" data-resposta="3"></span></span> das 6 e chutaria as outras.</p>
+<p>Um modelo que só decorasse o treino acertaria com certeza <span class="caixa"><span class="ans" data-resposta="3"></span></span> das 6 e chutaria as outras.</p>
 <h2><span class="n">5</span>E se o M nunca caísse na posição 4?</h2>
-<p>Imagine um treino só com as 8 primeiras sequências da lista, com o M na posição 2 ou 3. Nesse treino, a letra pedida esteve nas posições <span class="caixa" style="min-width:22mm"><span class="ans" data-id="p2-curto-14" data-resposta="1 e 2"></span></span>. Com o M na posição 4, a letra pedida está na posição <span class="caixa"><span class="ans" data-id="p2-curto-15" data-resposta="3"></span></span>, onde o modelo <span class="caixa" style="min-width:24mm"><span class="ans" data-id="p2-curto-16" data-resposta="nunca"></span></span> precisou buscar uma resposta.</p>
-<div class="destaque"><b>O seu modelo acerta 100% no teste. Que teste mostraria que ele aprendeu a regra “a letra gap posições antes do M”, e não só as posições que viu no treino?</b><div class="linhas" data-id="p2-texto-1" data-resposta="Treinar com M apenas antes do corte e testar com M em posições novas, sem sequências repetidas do treino. Comparar com posições vistas e com o acaso; um teste finito não prova a regra para todo comprimento."><i></i><i></i></div></div>
-<div class="seu"><div><span class="tag">Notebook original · resultados.json</span></div><p>Fração do teste presente no treino: <b data-json="dados/fracao_teste_no_treino">0,0215</b>.</p><p>Transformer completo: acurácia: <b data-json="completo/acc">1,0</b>.</p><p>Parâmetros treináveis: <b data-json="completo/params">17314</b>.</p><p>Perda final, arredondada: <b data-json="completo/perda_final">0,0</b>.</p><p>Corte do M: <b data-json="posicoes_nao_vistas/corte">11</b> (índice inicial 0). Vistas: <b data-json="posicoes_nao_vistas/acc_vistas">1,0</b>; não vistas: <b data-json="posicoes_nao_vistas/acc_nao_vistas">0,5045</b>.</p><p>A sobreposição de 2,15% deve ser considerada. O starter não calcula acurácia excluindo repetições. O resultado em posições novas fica perto do acaso: sequências novas não equivalem a novas posições.</p></div>
+<p>Imagine um treino só com as 8 primeiras sequências da lista, com o M na posição 2 ou 3. Nesse treino, a letra pedida esteve nas posições <span class="caixa" style="min-width:22mm"><span class="ans" data-resposta="1 e 2"></span></span>. Com o M na posição 4, a letra pedida está na posição <span class="caixa"><span class="ans" data-resposta="3"></span></span>, onde o modelo <span class="caixa" style="min-width:24mm"><span class="ans" data-resposta="nunca"></span></span> precisou buscar uma resposta.</p>
+<div class="destaque"><b>O seu modelo acerta 100% no teste. Que teste mostraria que ele aprendeu a regra “a letra gap posições antes do M”, e não só as posições que viu no treino?</b><div class="linhas" data-resposta="Treinar com o M só antes do corte e testar com ele em posições não vistas, comparando com posições vistas e com o acaso. Também é importante separar as sequências que já apareceram no treino: uma sequência nova não significa uma posição nova."><i></i><i></i></div></div>
+<div class="seu">
+<div><span class="tag">No seu notebook</span></div>
+<table class="nb compacta">
+<tr><th>fração do teste que estava no treino</th><th>acurácia no teste inteiro</th><th>treino com o M antes da posição 11: teste com o M em posições vistas</th><th>teste com o M nas posições 11 a 15</th></tr>
+<tr><td><span class="ans" data-id="nb:dados/fracao_teste_no_treino" data-resposta="0,0215"></span></td><td><span class="ans" data-id="nb:completo/acc" data-resposta="1,0"></span></td><td><span class="ans" data-id="nb:posicoes_nao_vistas/acc_vistas" data-resposta="1,0"></span></td><td><span class="ans" data-id="nb:posicoes_nao_vistas/acc_nao_vistas" data-resposta="0,5045"></span></td></tr>
+</table>
+<p class="chave">dados.fracao_teste_no_treino · completo.acc · posicoes_nao_vistas.acc_vistas · posicoes_nao_vistas.acc_nao_vistas</p>
+<p><b>O que os seus números dizem sobre o que o modelo aprendeu?</b></p>
+<div class="linhas" data-resposta="O teste completo teve acurácia 1,0, mas 2,15% do teste já estava no treino. No treino restrito, o acerto foi 1,0 nas posições vistas e 0,5045 nas novas, perto do acaso (0,5). Portanto, o modelo não demonstrou generalização da regra para novas posições."><i></i><i></i></div>
+</div>
 </section>
 <!-- 3 · ATENÇÃO À MÃO -->
 <section class="page" id="p3">
-<div class="cab"><div><div class="sub">Transformer no abM · 3 de 5</div><h1>Para onde o token de leitura olha?</h1></div><div class="grupo">Nome <span></span></div></div>
-<p>Na atenção, o token de leitura dá uma <b>nota</b> a cada posição (o produto da consulta dele com a chave da posição, dividido por √d<sub>k</sub>, a dimensão de cada cabeça). A softmax transforma as notas em <b>pesos</b> que somam 1, e a saída é a média dos <b>valores</b>, com esses pesos.</p>
+<div class="cab"><div><div class="sub">Transformer no abM · 3 de 5</div><h1>Para onde a consulta olha?</h1></div><div class="grupo">Nome <span></span></div></div>
+<p>Na atenção, cada posição faz uma consulta e dá uma <b>nota</b> a cada posição (o produto da consulta dela com a chave da posição, dividido por √d<sub>k</sub>, a dimensão de cada cabeça). No seu notebook, a resposta sai do vetor do M: a consulta que decide é a do M. Neste exemplo, quem consulta é um <b>token de leitura</b> no fim da sequência, como no modelo do colega da página 4; a conta é a mesma. A softmax transforma as notas em <b>pesos</b> que somam 1, e a saída é a média dos <b>valores</b>, com esses pesos.</p>
 <p>Sequência <span class="seq">b b b b M a</span>, gap 2. As notas já estão calculadas. O valor de cada posição foi resumido num número: <b>+1</b> para b, <b>−1</b> para a e <b>0</b> para o M e para o token de leitura. Saída positiva: resposta b; negativa: a.</p>
 <div class="nome"><p class="formula">saída = soma de (e<sup>nota</sup> × valor) ÷ soma de e<sup>nota</sup>   ·   e⁰ = 1   e¹ = 2,7   e³ = 20,1</p></div>
 <div class="exemplo">
@@ -166,96 +195,128 @@ textarea.campo{text-align:left;font-weight:500;line-height:1.45;padding:6px 8px;
 <tr><th class="esq">posição</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>leitura</th><th>soma</th></tr>
 <tr><th class="esq">símbolo</th><td class="dado">b</td><td class="dado">b</td><td class="dado">b</td><td class="dado">b</td><td class="dado">M</td><td class="dado">a</td><td class="dado">–</td><td></td></tr>
 <tr><th class="esq">nota</th><td class="dado">0</td><td class="dado">0</td><td class="dado">3</td><td class="dado">0</td><td class="dado">1</td><td class="dado">0</td><td class="dado">0</td><td></td></tr>
-<tr><th class="esq">e<sup>nota</sup></th><td class="dado">1</td><td><span class="ans" data-id="p3-curto-1" data-resposta="1"></span></td><td><span class="ans" data-id="p3-curto-2" data-resposta="20,1"></span></td><td><span class="ans" data-id="p3-curto-3" data-resposta="1"></span></td><td><span class="ans" data-id="p3-curto-4" data-resposta="2,7"></span></td><td><span class="ans" data-id="p3-curto-5" data-resposta="1"></span></td><td><span class="ans" data-id="p3-curto-6" data-resposta="1"></span></td><td><span class="ans" data-id="p3-curto-7" data-resposta="27,8"></span></td></tr>
-<tr><th class="esq">valor</th><td class="dado">+1</td><td><span class="ans" data-id="p3-curto-8" data-resposta="+1"></span></td><td><span class="ans" data-id="p3-curto-9" data-resposta="+1"></span></td><td><span class="ans" data-id="p3-curto-10" data-resposta="+1"></span></td><td><span class="ans" data-id="p3-curto-11" data-resposta="0"></span></td><td><span class="ans" data-id="p3-curto-12" data-resposta="−1"></span></td><td><span class="ans" data-id="p3-curto-13" data-resposta="0"></span></td><td></td></tr>
-<tr><th class="esq">e<sup>nota</sup> × valor</th><td class="dado">+1</td><td><span class="ans" data-id="p3-curto-14" data-resposta="+1"></span></td><td><span class="ans" data-id="p3-curto-15" data-resposta="+20,1"></span></td><td><span class="ans" data-id="p3-curto-16" data-resposta="+1"></span></td><td><span class="ans" data-id="p3-curto-17" data-resposta="0"></span></td><td><span class="ans" data-id="p3-curto-18" data-resposta="−1"></span></td><td><span class="ans" data-id="p3-curto-19" data-resposta="0"></span></td><td><span class="ans" data-id="p3-curto-20" data-resposta="22,1"></span></td></tr>
+<tr><th class="esq">e<sup>nota</sup></th><td class="dado">1</td><td><span class="ans" data-resposta="1"></span></td><td><span class="ans" data-resposta="20,1"></span></td><td><span class="ans" data-resposta="1"></span></td><td><span class="ans" data-resposta="2,7"></span></td><td><span class="ans" data-resposta="1"></span></td><td><span class="ans" data-resposta="1"></span></td><td><span class="ans" data-resposta="27,8"></span></td></tr>
+<tr><th class="esq">valor</th><td class="dado">+1</td><td><span class="ans" data-resposta="+1"></span></td><td><span class="ans" data-resposta="+1"></span></td><td><span class="ans" data-resposta="+1"></span></td><td><span class="ans" data-resposta="0"></span></td><td><span class="ans" data-resposta="−1"></span></td><td><span class="ans" data-resposta="0"></span></td><td></td></tr>
+<tr><th class="esq">e<sup>nota</sup> × valor</th><td class="dado">+1</td><td><span class="ans" data-resposta="+1"></span></td><td><span class="ans" data-resposta="+20,1"></span></td><td><span class="ans" data-resposta="+1"></span></td><td><span class="ans" data-resposta="0"></span></td><td><span class="ans" data-resposta="−1"></span></td><td><span class="ans" data-resposta="0"></span></td><td><span class="ans" data-resposta="22,1"></span></td></tr>
 </table>
 <h2><span class="n">7</span>O peso, a saída e a resposta</h2>
-<p>Peso da posição 3: 20,1 ÷ 27,8 = <span class="caixa"><span class="ans" data-id="p3-curto-21" data-resposta="0,723"></span></span>   Saída: <span class="caixa"><span class="ans" data-id="p3-curto-22" data-resposta="0,795"></span></span>   Resposta: <span class="caixa"><span class="ans" data-id="p3-curto-23" data-resposta="b"></span></span></p>
+<p>Peso da posição 3: 20,1 ÷ 27,8 = <span class="caixa"><span class="ans" data-resposta="0,723"></span></span>   Saída: <span class="caixa"><span class="ans" data-resposta="0,795"></span></span>   Resposta: <span class="caixa"><span class="ans" data-resposta="b"></span></span></p>
 <h2><span class="n">8</span>Trocar uma letra</h2>
 <p>Neste exemplo, as notas são dadas e não mudam com a troca: só muda o valor da posição trocada.</p>
 <table>
 <tr><th class="esq">troca</th><th>soma de e<sup>nota</sup> × valor</th><th>saída</th><th>resposta</th></tr>
-<tr><th class="esq">posição 3 vira a</th><td><span class="ans" data-id="p3-curto-24" data-resposta="−18,1"></span></td><td><span class="ans" data-id="p3-curto-25" data-resposta="−0,651"></span></td><td><span class="ans" data-id="p3-curto-26" data-resposta="a"></span></td></tr>
-<tr><th class="esq">posição 1 vira a</th><td><span class="ans" data-id="p3-curto-27" data-resposta="20,1"></span></td><td><span class="ans" data-id="p3-curto-28" data-resposta="0,723"></span></td><td><span class="ans" data-id="p3-curto-29" data-resposta="b"></span></td></tr>
+<tr><th class="esq">posição 3 vira a</th><td><span class="ans" data-resposta="−18,1"></span></td><td><span class="ans" data-resposta="−0,651"></span></td><td><span class="ans" data-resposta="a"></span></td></tr>
+<tr><th class="esq">posição 1 vira a</th><td><span class="ans" data-resposta="20,1"></span></td><td><span class="ans" data-resposta="0,723"></span></td><td><span class="ans" data-resposta="b"></span></td></tr>
 </table>
-<div class="destaque"><b>Depois da troca na posição 3, ainda há mais b que a, e a resposta virou a. Que regra essa atenção segue?</b><div class="linhas" data-id="p3-texto-1" data-resposta="Com as notas fixas deste exemplo, a posição 3 domina a soma ponderada. A resposta acompanha a letra do alvo (duas antes do M), e não a maioria das letras."><i></i><i></i></div></div>
-<div class="seu"><div><span class="tag">Notebook original · resultados.json</span></div><p>No modelo entregue, a consulta é o M, sem token de leitura adicional. Pesos médios M → alvo:</p><table class="compacta"><tr><th>Camada (índice 0)</th><th>Cabeça 0</th><th>Cabeça 1</th></tr><tr><td>0</td><td><b data-json="atencao_no_alvo/camada0_cabeca0">0,0972</b></td><td><b data-json="atencao_no_alvo/camada0_cabeca1">0,0977</b></td></tr><tr><td>1</td><td><b data-json="atencao_no_alvo/camada1_cabeca0">0,518</b></td><td><b data-json="atencao_no_alvo/camada1_cabeca1">0,9555</b></td></tr></table><p>Referência uniforme: 1/16: <b data-json="atencao_no_alvo/uniforme">0,0625</b>.</p><p>A tabela calculada à mão acima é um exemplo didático com leitura separada; não é o mapa deste modelo. Os três mapas do modelo estão salvos em ponderada.ipynb.</p></div>
+<div class="destaque"><b>Depois da troca na posição 3, ainda há mais b que a, e a resposta virou a. Que regra essa atenção segue?</b><div class="linhas" data-resposta="A posição 3, que contém o alvo, domina a soma ponderada. Mesmo com a maioria das letras ainda sendo b, a saída passa a indicar a quando o alvo muda. Neste exemplo de notas fixas, a resposta segue o alvo, não a maioria."><i></i><i></i></div></div>
+<div class="seu">
+<div><span class="tag">No seu notebook</span></div>
+<p>Peso médio que a consulta do M dá à letra pedida, no seu teste. O notebook conta camadas e cabeças a partir de 0: a camada 0 é a primeira.</p>
+<table class="nb compacta">
+<tr><th>camada 0 · cabeça 0</th><th>camada 0 · cabeça 1</th><th>camada 1 · cabeça 0</th><th>camada 1 · cabeça 1</th><th>sem preferência (1 ÷ 16)</th></tr>
+<tr><td><span class="ans" data-id="nb:atencao_no_alvo/camada0_cabeca0" data-resposta="0,0972"></span></td><td><span class="ans" data-id="nb:atencao_no_alvo/camada0_cabeca1" data-resposta="0,0977"></span></td><td><span class="ans" data-id="nb:atencao_no_alvo/camada1_cabeca0" data-resposta="0,518"></span></td><td><span class="ans" data-id="nb:atencao_no_alvo/camada1_cabeca1" data-resposta="0,9555"></span></td><td><span class="ans" data-id="nb:atencao_no_alvo/uniforme" data-resposta="0,0625"></span></td></tr>
+</table>
+<p class="chave">atencao_no_alvo.camada0_cabeca0 · camada0_cabeca1 · camada1_cabeca0 · camada1_cabeca1 · uniforme</p>
+</div>
 </section>
 <!-- 4 · O MAPA PROVA? -->
 <section class="page" id="p4">
 <div class="cab"><div><div class="sub">Transformer no abM · 4 de 5</div><h1>O mapa prova o mecanismo?</h1></div><div class="grupo">Nome <span></span></div></div>
-<p>Exemplo didático fornecido: outro Transformer, com token de leitura, gap 4 e 13 posições. Estes mapas não são resultados do modelo entregue.</p>
+<p>Um colega treinou um Transformer parecido com o do notebook, mas com um <b>token de leitura</b> no fim da sequência: a resposta sai dele, e não do M. Gap 4, 13 símbolos. Ele escreveu:</p>
 <p class="citacao">“Na camada 1, o M olha para a letra pedida e a copia. Na camada 2, o token de leitura olha para o M e lê a cópia.”</p>
 <p>Peso médio de atenção em 1.137 sequências de teste, duas seeds. Com 14 posições, o peso sem preferência é 1/14 ≈ 0,07. Régua desta página: uma cabeça <b>olha</b> para uma posição quando dá a ela <b>0,4 ou mais</b> do peso.</p>
 <div class="compacta" id="tab-mapas"></div>
 <h2><span class="n">9</span>Confira o colega</h2>
 <table class="compacta">
 <tr><th class="esq">frase do colega</th><th>onde conferir</th><th>maior valor</th><th>confirma?</th></tr>
-<tr><th class="esq">o M olha para a letra pedida</th><td class="dado">M → letra pedida, camada 1</td><td><span class="ans" data-id="p4-curto-1" data-resposta="0,266"></span></td><td><span class="ans" data-id="p4-curto-2" data-resposta="não"></span></td></tr>
-<tr><th class="esq">o token de leitura olha para o M</th><td class="dado">leitura → M, camada 2</td><td><span class="ans" data-id="p4-curto-3" data-resposta="0,245"></span></td><td><span class="ans" data-id="p4-curto-4" data-resposta="não"></span></td></tr>
+<tr><th class="esq">o M olha para a letra pedida</th><td class="dado">M → letra pedida, camada 1</td><td><span class="ans" data-resposta="0,266"></span></td><td><span class="ans" data-resposta="não"></span></td></tr>
+<tr><th class="esq">o token de leitura olha para o M</th><td class="dado">leitura → M, camada 2</td><td><span class="ans" data-resposta="0,245"></span></td><td><span class="ans" data-resposta="não"></span></td></tr>
 </table>
-<p>Coluna que passa da régua nas duas seeds. Camada 1: <span class="caixa" style="min-width:30mm"><span class="ans" data-id="p4-curto-5" data-resposta="letras → M"></span></span> Camada 2: <span class="caixa" style="min-width:44mm"><span class="ans" data-id="p4-curto-6" data-resposta="leitura → alvo"></span></span></p>
+<p>Coluna que passa da régua nas duas seeds. Camada 1: <span class="caixa" style="min-width:30mm"><span class="ans" data-resposta="letras → M"></span></span> Camada 2: <span class="caixa" style="min-width:44mm"><span class="ans" data-resposta="leitura → alvo"></span></span></p>
 <h2><span class="n">10</span>O teste de troca</h2>
 <p>Como na aula de RNN, cada sequência é lida duas vezes: a original e uma com uma letra trocada. Nas duas seeds, trocar a letra pedida mudou <b>100%</b> das respostas; trocar outra letra qualquer, <b>0%</b>.</p>
-<div class="destaque"><b>O que a troca mostra que o mapa não mostra? E as duas seeds usam a mesma cabeça para a mesma função?</b><div class="linhas" data-id="p4-texto-1" data-resposta="A troca testa a dependência causal da saída em relação ao símbolo alterado; o mapa só mostra pesos. Nas duas seeds, leitura → alvo supera 0,4 na camada 2, mas a maior atenção está na cabeça 2 da seed 0 e na cabeça 1 da seed 1."><i></i><i></i></div></div>
-<div class="seu"><div><span class="tag">Notebook original · resultados.json</span></div><table class="compacta"><tr><th>Modelo</th><th>segue_troca</th><th>muda_controle</th></tr><tr><td>Completo</td><td><b data-json="troca/completo/segue_troca">1,0</b></td><td><b data-json="troca/completo/muda_controle">0,0</b></td></tr><tr><td>Sem posição</td><td><b data-json="troca/sem_posicao/segue_troca">0,6</b></td><td><b data-json="troca/sem_posicao/muda_controle">0,221</b></td></tr></table><p>segue_troca é acertar o novo símbolo do alvo, não apenas mudar a resposta. muda_controle compara a previsão após trocar o vizinho com a previsão original.</p><p>O completo segue o novo alvo em todas as amostras e não muda com o controle. Isso sustenta dependência do alvo nas intervenções testadas; atenção sozinha não prova um circuito interno único.</p></div>
+<div class="destaque"><b>O que a troca mostra que o mapa não mostra? E as duas seeds usam a mesma cabeça para a mesma função?</b><div class="linhas" data-resposta="A troca testa se mudar um símbolo altera a resposta; o mapa, sozinho, mostra apenas como os pesos se distribuem. A leitura olha para o alvo nas duas seeds, mas a maior atenção na camada 2 aparece na cabeça 2 da seed 0 e na cabeça 1 da seed 1."><i></i><i></i></div></div>
+<div class="seu">
+<div><span class="tag">No seu notebook</span></div>
+<table class="nb compacta">
+<tr><th class="esq">teste de troca</th><th>trocar a letra pedida: a resposta vira a nova letra</th><th>trocar só a vizinha da letra pedida: a resposta muda</th></tr>
+<tr><th class="esq">modelo completo</th><td><span class="ans" data-id="nb:troca/completo/segue_troca" data-resposta="1,0"></span></td><td><span class="ans" data-id="nb:troca/completo/muda_controle" data-resposta="0,0"></span></td></tr>
+<tr><th class="esq">sem posição</th><td><span class="ans" data-id="nb:troca/sem_posicao/segue_troca" data-resposta="0,6"></span></td><td><span class="ans" data-id="nb:troca/sem_posicao/muda_controle" data-resposta="0,221"></span></td></tr>
+</table>
+<p class="chave">troca.completo.segue_troca · troca.completo.muda_controle · troca.sem_posicao.segue_troca · troca.sem_posicao.muda_controle</p>
+<p><b>Escreva o mecanismo do seu modelo em duas frases, citando os números dos seus mapas (página 3) e da troca.</b></p>
+<div class="linhas" data-resposta="Na camada 1 (segunda camada), o M dá ao alvo pesos 0,518 e 0,9555, acima do uniforme 0,0625. O completo acerta o novo alvo em 1,0 das trocas e muda com o controle em 0,0: isso sustenta dependência do alvo nas intervenções testadas, sem provar sozinho um circuito interno único."><i></i><i></i></div>
+</div>
 </section>
 <!-- 5 · COMPARAÇÃO -->
 <section class="page" id="p5">
 <div class="cab"><div><div class="sub">Transformer no abM · 5 de 5</div><h1>A comparação com a RNN é justa?</h1></div><div class="grupo">Nome <span></span></div></div>
-<p>Tabela didática fornecida: gap 4, comprimento 13, várias seeds. Não são resultados da matrícula; estes estão no quadro inferior. Acurácias em %.</p>
+<p>Três modelos no abM com gap 4 e 13 símbolos, várias seeds, numa versão anterior deste experimento (com token de leitura, só a e b). Acurácia no teste, em %:</p>
 <table class="compacta">
 <tr><th class="esq">modelo</th><th>como foi treinado</th><th colspan="6">seeds</th></tr>
 <tr><th class="esq">RNN da aula</th><td class="esq">8 neurônios; entrada a = 1, b = 2, M = 3</td><td class="dado">46</td><td class="dado">67</td><td class="dado">69</td><td class="dado">51</td><td class="dado">52</td><td class="dado">99,8</td></tr>
-<tr><th class="esq">RNN do starter</th><td class="esq">8 neurônios; um vetor por símbolo; o laço do Transformer</td><td class="dado">100</td><td class="dado">100</td><td class="dado">80</td><td colspan="3"></td></tr>
+<tr><th class="esq">RNN com vetores</th><td class="esq">8 neurônios; um vetor por símbolo; o laço do Transformer</td><td class="dado">100</td><td class="dado">100</td><td class="dado">80</td><td colspan="3"></td></tr>
 <tr><th class="esq">Transformer</th><td class="esq">2 camadas, 2 cabeças, d = 32</td><td class="dado">100</td><td class="dado">100</td><td class="dado">100</td><td colspan="3"></td></tr>
 </table>
 <h2><span class="n">11</span>Resuma cada linha</h2>
 <table class="compacta">
 <tr><th class="esq">modelo</th><th>média</th><th>menor</th><th>maior</th><th>seeds acima de 90%</th></tr>
-<tr><th class="esq">RNN da aula</th><td><span class="ans" data-id="p5-curto-1" data-resposta="64,13%"></span></td><td><span class="ans" data-id="p5-curto-2" data-resposta="46%"></span></td><td><span class="ans" data-id="p5-curto-3" data-resposta="99,8%"></span></td><td><span class="ans" data-id="p5-curto-4" data-resposta="1 de 6"></span></td></tr>
-<tr><th class="esq">RNN do starter</th><td><span class="ans" data-id="p5-curto-5" data-resposta="93,33%"></span></td><td><span class="ans" data-id="p5-curto-6" data-resposta="80%"></span></td><td><span class="ans" data-id="p5-curto-7" data-resposta="100%"></span></td><td><span class="ans" data-id="p5-curto-8" data-resposta="2 de 3"></span></td></tr>
+<tr><th class="esq">RNN da aula</th><td><span class="ans" data-resposta="64,13%"></span></td><td><span class="ans" data-resposta="46%"></span></td><td><span class="ans" data-resposta="99,8%"></span></td><td><span class="ans" data-resposta="1 de 6"></span></td></tr>
+<tr><th class="esq">RNN com vetores</th><td><span class="ans" data-resposta="93,33%"></span></td><td><span class="ans" data-resposta="80%"></span></td><td><span class="ans" data-resposta="100%"></span></td><td><span class="ans" data-resposta="2 de 3"></span></td></tr>
 </table>
 <h2><span class="n">12</span>Conte os parâmetros da RNN da aula</h2>
-<p>Entrada 8 × 1: <span class="caixa" style="min-width:12mm"><span class="ans" data-id="p5-curto-9" data-resposta="8"></span></span> + memória 8 × 8: <span class="caixa" style="min-width:12mm"><span class="ans" data-id="p5-curto-10" data-resposta="64"></span></span> + viés: <span class="caixa" style="min-width:12mm"><span class="ans" data-id="p5-curto-11" data-resposta="8"></span></span> + saída 8 + 1: <span class="caixa" style="min-width:12mm"><span class="ans" data-id="p5-curto-12" data-resposta="9"></span></span> = <span class="caixa" style="min-width:12mm"><span class="ans" data-id="p5-curto-13" data-resposta="89"></span></span></p>
-<p>No exemplo didático, a RNN tem 194 parâmetros, e o Transformer, 26.050: cerca de <span class="caixa"><span class="ans" data-id="p5-curto-14" data-resposta="134,3"></span></span> vezes mais.</p>
+<p>Entrada 8 × 1: <span class="caixa" style="min-width:12mm"><span class="ans" data-resposta="8"></span></span> + memória 8 × 8: <span class="caixa" style="min-width:12mm"><span class="ans" data-resposta="64"></span></span> + viés: <span class="caixa" style="min-width:12mm"><span class="ans" data-resposta="8"></span></span> + saída 8 + 1: <span class="caixa" style="min-width:12mm"><span class="ans" data-resposta="9"></span></span> = <span class="caixa" style="min-width:12mm"><span class="ans" data-resposta="89"></span></span></p>
+<p>Nessa tabela, a RNN com vetores tem 194 parâmetros, e o Transformer, 26.050: cerca de <span class="caixa"><span class="ans" data-resposta="134,3"></span></span> vezes mais.</p>
 <h2><span class="n">13</span>Julgue a frase</h2>
-<p>“A RNN não resolve o abM, e o Transformer resolve.” Os números sustentam? <span class="caixa" style="min-width:12mm"><span class="ans" data-id="p5-curto-15" data-resposta="não"></span></span> Por quê?</p>
-<div class="linhas" data-id="p5-texto-1" data-resposta="Há seeds de RNN com 99,8% e 100%; portanto ela pode resolver esses testes. A estabilidade varia e os modelos têm capacidades e treinos diferentes."><i></i></div>
-<div class="destaque"><b>O que precisaria mudar no experimento para sustentar “o Transformer é melhor que a RNN no abM”?</b><div class="linhas" data-id="p5-texto-2" data-resposta="Comparar mesmos dados inéditos, várias seeds, orçamento de treino e capacidades comparáveis. Separar arquitetura, representação e otimizador, e incluir posições e comprimentos novos."><i></i><i></i></div></div>
-<p class="nota">Contas: (46+67+69+51+52+99,8)/6 = 64,13%; (100+100+80)/3 = 93,33%. Parâmetros: 8+64+8+9 = 89; razão do exemplo: 26.050/194 ≈ 134,3.</p><div class="seu"><div><span class="tag">Notebook original · resultados.json</span></div><table class="compacta"><tr><th>Modelo</th><th>Parâmetros</th><th>Acc. T=16</th><th>Acc. T=40</th></tr><tr><td>Transformer</td><td><b data-json="rnn/transformer/params">17314</b></td><td><b data-json="rnn/transformer/acc">1,0</b></td><td><b data-json="longo/transformer/acc">1,0</b></td></tr><tr><td>RNN</td><td><b data-json="rnn/rnn/params">12770</b></td><td><b data-json="rnn/rnn/acc">1,0</b></td><td><b data-json="longo/rnn/acc">0,4845</b></td></tr><tr><td>LSTM</td><td><b data-json="rnn/lstm/params">15938</b></td><td><b data-json="rnn/lstm/acc">1,0</b></td><td><b data-json="longo/lstm/acc">1,0</b></td></tr></table><p>Mesmos dados e 30 épocas; capacidades diferentes e uma inicialização por condição. Para T=40, cada modelo foi treinado do zero nesse comprimento; não se trata de extrapolação do modelo treinado em T=16.</p><p>Maioria, T=40: <b data-json="longo/regra_maioria_acc">0,5475</b>.</p><p>A RNN simples perdeu desempenho em T=40; a LSTM e o Transformer acertaram o teste. Isso não demonstra superioridade universal: há efeitos de capacidade, otimização e memória.</p></div>
+<p>“A RNN não resolve o abM, e o Transformer resolve.” Os números sustentam? <span class="caixa" style="min-width:12mm"><span class="ans" data-resposta="não"></span></span> Por quê?</p>
+<div class="linhas" data-resposta="Não. Há execuções de RNN com 99,8% e 100%, então ela consegue resolver esses testes. Os resultados variam com a seed, e as condições e capacidades dos modelos são diferentes."><i></i></div>
+<div class="destaque"><b>O que precisaria mudar no experimento para sustentar “o Transformer é melhor que a RNN no abM”?</b><div class="linhas" data-resposta="Comparar os mesmos dados, controlar representação e orçamento de treino, considerar o número de parâmetros e repetir com várias seeds. Também testar sequências inéditas, novas posições e comprimentos, sem escolher só os melhores resultados."><i></i><i></i></div></div>
+<div class="seu">
+<div><span class="tag">No seu notebook</span></div>
+<table class="nb compacta">
+<tr><th class="esq"></th><th>Transformer</th><th>RNN simples</th><th>LSTM</th><th>regra da maioria</th></tr>
+<tr><th class="esq">parâmetros</th><td><span class="ans" data-id="nb:rnn/transformer/params" data-resposta="17314"></span></td><td><span class="ans" data-id="nb:rnn/rnn/params" data-resposta="12770"></span></td><td><span class="ans" data-id="nb:rnn/lstm/params" data-resposta="15938"></span></td><td class="dado">–</td></tr>
+<tr><th class="esq">16 símbolos, acurácia</th><td><span class="ans" data-id="nb:rnn/transformer/acc" data-resposta="1,0"></span></td><td><span class="ans" data-id="nb:rnn/rnn/acc" data-resposta="1,0"></span></td><td><span class="ans" data-id="nb:rnn/lstm/acc" data-resposta="1,0"></span></td><td class="dado">página 1</td></tr>
+<tr><th class="esq">40 símbolos, acurácia</th><td><span class="ans" data-id="nb:longo/transformer/acc" data-resposta="1,0"></span></td><td><span class="ans" data-id="nb:longo/rnn/acc" data-resposta="0,4845"></span></td><td><span class="ans" data-id="nb:longo/lstm/acc" data-resposta="1,0"></span></td><td><span class="ans" data-id="nb:longo/regra_maioria_acc" data-resposta="0,5475"></span></td></tr>
+</table>
+<table class="nb compacta">
+<tr><th class="esq">RNN simples, 40 símbolos: passos da letra pedida até o fim</th><th>0 a 9</th><th>10 a 19</th><th>20 a 29</th><th>30 ou mais</th></tr>
+<tr><th class="esq">acurácia</th><td><span class="ans" data-id="nb:longo/rnn/por_distancia/0-9" data-resposta="0,4791"></span></td><td><span class="ans" data-id="nb:longo/rnn/por_distancia/10-19" data-resposta="0,4758"></span></td><td><span class="ans" data-id="nb:longo/rnn/por_distancia/20-29" data-resposta="0,4717"></span></td><td><span class="ans" data-id="nb:longo/rnn/por_distancia/30+" data-resposta="0,5088"></span></td></tr>
+</table>
+<p class="chave">rnn.&lt;modelo&gt;.params · rnn.&lt;modelo&gt;.acc · longo.&lt;modelo&gt;.acc (modelo: transformer, rnn, lstm) · longo.regra_maioria_acc · longo.rnn.por_distancia.0-9 … 30+</p>
+<p><b>Escreva a frase de comparação que os seus números sustentam.</b></p>
+<div class="linhas" data-resposta="Com 16 posições, os três modelos acertaram 1,0; têm 17314, 12770 e 15938 parâmetros (Transformer, RNN e LSTM). Treinados do zero com 40 posições, obtiveram 1,0, 0,4845 e 1,0; a RNN ficou perto do acaso em todas as distâncias. Uma execução por condição e capacidades diferentes não permitem concluir superioridade universal nem extrapolação de 16 para 40."><i></i><i></i></div>
+</div>
 </section>
 <!-- 6 · EXTENSÃO: ENTRADA ESCALAR -->
 <section class="page" id="p6">
 <div class="cab"><div><div class="sub">Transformer no abM · extensão</div><h1>E se a entrada for um número?</h1></div><div class="grupo">Nome <span></span></div></div>
-<p>Exemplo didático de entrada escalar: a=1, b=2, M=3 e leitura=4. Não é a entrada do modelo entregue. Uma projeção afim produz x × w + c; aqui w=(1,2) e c=(1,−1), em duas dimensões.</p>
+<p>Na RNN da aula, a entrada era um número: a = 1, b = 2, M = 3. No Transformer do notebook, cada símbolo tem um vetor próprio (o <code>nn.Embedding</code>), e o notebook não roda a entrada como número: esta página é só à mão. Se a entrada fosse um número x, a primeira camada faria dele o vetor <b>x × w + c</b>, com w e c aprendidos. Aqui, em 2 dimensões: w = (1, 2) e c = (1, −1).</p>
 <div class="exemplo">
 <div><span class="tag">Exemplo resolvido</span>  <b>O vetor de a</b></div>
 <p>1 × (1, 2) + (1, −1) = <b>(2, 1)</b>.</p>
 </div>
 <h2><span class="n">14</span>Os vetores de b e de M</h2>
-<p>b: <span class="caixa" style="min-width:22mm"><span class="ans" data-id="p6-curto-1" data-resposta="(3, 3)"></span></span>   M: <span class="caixa" style="min-width:22mm"><span class="ans" data-id="p6-curto-2" data-resposta="(4, 5)"></span></span></p>
+<p>b: <span class="caixa" style="min-width:22mm"><span class="ans" data-resposta="(3, 3)"></span></span>   M: <span class="caixa" style="min-width:22mm"><span class="ans" data-resposta="(4, 5)"></span></span></p>
 <h2><span class="n">15</span>As notas de três consultas</h2>
 <p>A nota é o produto da consulta com o vetor: multiplicar coordenada por coordenada e somar.</p>
 <table>
 <tr><th class="esq">consulta</th><th>nota de a</th><th>nota de b</th><th>nota de M</th></tr>
-<tr><th class="esq">(1, 0)</th><td class="dado">2</td><td><span class="ans" data-id="p6-curto-3" data-resposta="3"></span></td><td><span class="ans" data-id="p6-curto-4" data-resposta="4"></span></td></tr>
-<tr><th class="esq">(1, −1)</th><td><span class="ans" data-id="p6-curto-5" data-resposta="1"></span></td><td><span class="ans" data-id="p6-curto-6" data-resposta="0"></span></td><td><span class="ans" data-id="p6-curto-7" data-resposta="−1"></span></td></tr>
-<tr><th class="esq">(−2, 1)</th><td><span class="ans" data-id="p6-curto-8" data-resposta="−3"></span></td><td><span class="ans" data-id="p6-curto-9" data-resposta="−3"></span></td><td><span class="ans" data-id="p6-curto-10" data-resposta="−3"></span></td></tr>
+<tr><th class="esq">(1, 0)</th><td class="dado">2</td><td><span class="ans" data-resposta="3"></span></td><td><span class="ans" data-resposta="4"></span></td></tr>
+<tr><th class="esq">(1, −1)</th><td><span class="ans" data-resposta="1"></span></td><td><span class="ans" data-resposta="0"></span></td><td><span class="ans" data-resposta="−1"></span></td></tr>
+<tr><th class="esq">(−2, 1)</th><td><span class="ans" data-resposta="−3"></span></td><td><span class="ans" data-resposta="−3"></span></td><td><span class="ans" data-resposta="−3"></span></td></tr>
 </table>
-<p>Em todas as consultas, a nota de b fica acima, abaixo ou entre as notas de a e de M? <span class="caixa" style="min-width:22mm"><span class="ans" data-id="p6-curto-11" data-resposta="entre ou iguais"></span></span></p>
+<p>Em todas as consultas, a nota de b fica acima, abaixo ou entre as notas de a e de M? <span class="caixa" style="min-width:22mm"><span class="ans" data-resposta="entre ou iguais"></span></span></p>
 <h2><span class="n">16</span>Um vetor livre para cada símbolo</h2>
-<p>Agora cada símbolo tem o seu vetor, aprendido à parte: a = (1, 0), b = (0, 1), M = (1, 1). Com a consulta (−1, 1), as notas são a <span class="caixa"><span class="ans" data-id="p6-curto-12" data-resposta="−1"></span></span> b <span class="caixa"><span class="ans" data-id="p6-curto-13" data-resposta="1"></span></span> M <span class="caixa"><span class="ans" data-id="p6-curto-14" data-resposta="0"></span></span>, e quem fica na frente é <span class="caixa"><span class="ans" data-id="p6-curto-15" data-resposta="b"></span></span>.</p>
-<div class="destaque"><b>Com a entrada como número, o vetor de b é sempre a média dos vetores de a e de M. Que relação entre os símbolos isso impõe, e por que ela não faz sentido no abM?</b><div class="linhas" data-id="p6-texto-1" data-resposta="A projeção afim impõe ordem e espaçamento: b fica no ponto médio entre a e M, e toda consulta linear preserva essa média nas notas. Os símbolos são categorias sem distância numérica natural; embeddings livres não impõem essa restrição inicial."><i></i><i></i></div></div>
-<div class="seu"><div><span class="tag">Notebook original · resultados.json</span></div><p>Entrada escalar: não faz parte do starter. O exemplo teórico acima é respondido sem atribuir a ele métricas de um experimento inexistente no notebook original.</p><table class="compacta"><tr><th>Distância ao fim, T=40</th><th>Transformer</th><th>RNN</th><th>LSTM</th></tr><tr><td>0-9</td><td><b data-json="longo/transformer/por_distancia/0-9">1,0</b></td><td><b data-json="longo/rnn/por_distancia/0-9">0,4791</b></td><td><b data-json="longo/lstm/por_distancia/0-9">1,0</b></td></tr><tr><td>10-19</td><td><b data-json="longo/transformer/por_distancia/10-19">1,0</b></td><td><b data-json="longo/rnn/por_distancia/10-19">0,4758</b></td><td><b data-json="longo/lstm/por_distancia/10-19">1,0</b></td></tr><tr><td>20-29</td><td><b data-json="longo/transformer/por_distancia/20-29">1,0</b></td><td><b data-json="longo/rnn/por_distancia/20-29">0,4717</b></td><td><b data-json="longo/lstm/por_distancia/20-29">1,0</b></td></tr><tr><td>30+</td><td><b data-json="longo/transformer/por_distancia/30+">1,0</b></td><td><b data-json="longo/rnn/por_distancia/30+">0,5088</b></td><td><b data-json="longo/lstm/por_distancia/30+">1,0</b></td></tr></table><p>Em T=16, todos atingiram 1,0 nas faixas 5–9 e 10+. A faixa 0–4 não possui amostras e aparece como null no JSON, sem inventar acurácia.</p></div>
-<div class="nome"><p>Fonte dos resultados. Os números dos quadros foram obtidos na execução de ponderada.ipynb e estão registrados em resultados.json.</p><p>Nome: <span class="eco-nome"></span></p></div>
+<p>Agora cada símbolo tem o seu vetor, aprendido à parte: a = (1, 0), b = (0, 1), M = (1, 1). Com a consulta (−1, 1), as notas são a <span class="caixa"><span class="ans" data-resposta="−1"></span></span> b <span class="caixa"><span class="ans" data-resposta="1"></span></span> M <span class="caixa"><span class="ans" data-resposta="0"></span></span>, e quem fica na frente é <span class="caixa"><span class="ans" data-resposta="b"></span></span>.</p>
+<div class="destaque"><b>Com a entrada como número, o vetor de b é sempre a média dos vetores de a e de M. Que relação entre os símbolos isso impõe, e por que ela não faz sentido no abM?</b><div class="linhas" data-resposta="A projeção afim deixa b no ponto médio entre a e M: também nas notas, b é a média dos outros dois. Isso impõe uma ordem e uma distância a símbolos que são categorias, sem essa relação numérica no abM. Embeddings livres não impõem essa restrição inicial."><i></i><i></i></div></div>
+<div class="nome"><p>Fonte dos resultados. Os valores dos quadros correspondem às saídas de ponderada.ipynb e resultados.json.</p><p>Nome: <span class="eco-nome"></span></p></div>
 </section>
 <script>
 (function(){
 "use strict";
 const ALUNO=true;
-/* mapas da variante da aula (gap 4, 13 símbolos), ferramentas/resultados/g4_L13_base_s0 e _s1 */
+/* mapas da variante da aula (gap 4, 13 símbolos), _arquivo/ferramentas-antigas/resultados/g4_L13_base_s0 e _s1 */
 const MAPAS=[
   {seed:0,c:{"c1h1":[0.221,0.046,0.118,0.093],"c1h2":[0.772,0.150,0.995,0.001],"c2h1":[0.271,0.121,0.245,0.634],"c2h2":[0.236,0.067,0.189,0.665]}},
   {seed:1,c:{"c1h1":[0.137,0.266,0.025,0.156],"c1h2":[0.459,0.084,0.060,0.102],"c2h1":[0.101,0.354,0.079,0.839],"c2h2":[0.155,0.359,0.224,0.730]}},
@@ -289,7 +350,7 @@ const campo=id=>h("input",{class:"campo",type:"text",size:"3",autocomplete:"off"
 document.querySelectorAll("span.ans").forEach(s=>{const c=campo(s.getAttribute("data-id"));c.value=s.dataset.resposta||"";s.replaceWith(c);});
 document.querySelectorAll(".caixa").forEach(c=>{if(!c.querySelector(".campo"))c.append(campo());});
 document.querySelectorAll(".linhas").forEach(l=>{l.querySelectorAll("i").forEach(i=>i.remove());
-  const t=h("textarea",{class:"campo",rows:"3","data-id":l.dataset.id,"aria-label":"resposta"});t.value=l.dataset.resposta||"";l.append(t);});
+  const t=h("textarea",{class:"campo",rows:"3","aria-label":"resposta"});t.value=l.dataset.resposta||"";l.append(t);});
 document.querySelectorAll(".page table").forEach(t=>{const r=h("div",{class:"rola"});t.replaceWith(r);r.append(t);});
 const cresce=t=>{t.style.height="auto";t.style.height=t.scrollHeight+2+"px";};
 
@@ -320,7 +381,10 @@ function salva(){try{localStorage.setItem(STORE,JSON.stringify({n:campos.length,
 let guardado=null;try{guardado=JSON.parse(localStorage.getItem(STORE)||"null");}catch(e){}
 if(guardado){grupo.value=guardado.grupo||"";if(guardado.aberto)aberto=guardado.aberto;
   if(guardado.n===campos.length){campos.forEach((c,j)=>{c.value=guardado.campos[j]||"";});if(guardado.reg&&guardado.reg.length===campos.length)reg=guardado.reg;}
-  else if(guardado.ids)campos.forEach((c,j)=>{const k=c.dataset.id?guardado.ids.indexOf(c.dataset.id):-1;if(k>=0){c.value=guardado.campos[k]||"";if(guardado.reg)reg[j]=guardado.reg[k];}});}
+  /* os campos sem data-id voltam pela ordem, se a atividade manteve quantos são (mudaram só os campos com data-id) */
+  else if(guardado.ids){const semId=campos.filter(c=>!c.dataset.id),velhos=guardado.ids.map((id,k)=>id?-1:k).filter(k=>k>=0),porOrdem=semId.length===velhos.length;
+    campos.forEach((c,j)=>{const k=c.dataset.id?guardado.ids.indexOf(c.dataset.id):porOrdem?velhos[semId.indexOf(c)]:-1;if(k>=0){c.value=guardado.campos[k]||"";if(guardado.reg&&guardado.reg[k])reg[j]=guardado.reg[k];}});
+    salva();}}
 else if(REGISTRO)salva();
 const antes=new Map(campos.map(c=>[c,c.value.length]));
 function registra(c,tipo){
@@ -348,20 +412,20 @@ function paginaRegistro(){
   const linhas=[];
   pags.forEach((p,k)=>{const js=campos.map((c,j)=>j).filter(j=>campos[j].closest(".page")===p&&(reg[j].i||campos[j].value));
     const curtos=js.filter(j=>campos[j].tagName!=="TEXTAREA");
-    if(curtos.length)linhas.push([`pág. ${k+1} · ${curtos.length} campos curtos`,soma(curtos.map(j=>reg[j]))]);
-    js.filter(j=>campos[j].tagName==="TEXTAREA").forEach(j=>linhas.push([onde(campos[j]),reg[j]]));});
+    if(curtos.length)linhas.push([`pág. ${k+1} · ${curtos.length} campos curtos`,soma(curtos.map(j=>reg[j])),curtos.reduce((s,j)=>s+campos[j].value.length,0)]);
+    js.filter(j=>campos[j].tagName==="TEXTAREA").forEach(j=>linhas.push([onde(campos[j]),reg[j],campos[j].value.length]));});
   const tot=reg.reduce((s,r)=>({a:s.a+r.a,d:s.d+r.d,c:s.c+r.c}),{a:0,d:0,c:0});
   const ts=reg.filter(r=>r.i);
   const sec=h("section",{class:"page",id:"registro"},
-    h("div",{class:"cab"},h("div",{},h("div",{class:"sub"},TITULO),h("h1",{},"Registro de revisão")),h("div",{class:"grupo"},grupo.value.trim())),
-    h("p",{class:"nota"},`As contagens abaixo registram as edições realizadas neste navegador. Caderno aberto pela primeira vez neste navegador em ${hora(aberto)}. Primeira resposta: ${ts.length?hora(Math.min(...ts.map(r=>r.i))):"sem edição manual"}; última edição: ${ts.length?hora(Math.max(...ts.map(r=>r.f))):"sem edição manual"}. `+
+    h("div",{class:"cab"},h("div",{},h("div",{class:"sub"},TITULO),h("h1",{},"Registro de preenchimento")),h("div",{class:"grupo"},grupo.value.trim())),
+    h("p",{class:"nota"},`Caderno aberto pela primeira vez neste navegador em ${hora(aberto)}. Primeira resposta: ${ts.length?hora(Math.min(...ts.map(r=>r.i))):"sem edição manual"}; última edição: ${ts.length?hora(Math.max(...ts.map(r=>r.f))):"sem edição manual"}. `+
       `Tempo ativo somado: ${dur(tot.a)} (intervalos de até 3 min entre uma edição e a seguinte). Digitados: ${tot.d} caracteres; colados: ${tot.c}. Gerado em ${hora(Date.now())}.`),
     h("table",{class:"reg"},h("tr",{},["resposta","início","última edição","tempo ativo","digitados","colados (vezes)"].map(t=>h("th",{},t))),
       linhas.map(([rot,r])=>h("tr",{},h("td",{class:"esq"},rot),h("td",{},hora(r.i)),h("td",{},hora(r.f)),h("td",{},dur(r.a)),h("td",{},String(r.d)),h("td",{},r.c?`${r.c} (${r.nc})`:"0")))),
-    /* os campos com data-id, em base64, para a correção ler do PDF (ferramentas/corrigir.py da ponderada) */
+    /* os campos com data-id, em base64, para a correção ler do PDF (o corrigir.py da ponderada) */
     h("p",{class:"dados"},"atividade-dados-v1:"+btoa(unescape(encodeURIComponent(JSON.stringify({nome:grupo.value.trim(),
       campos:Object.fromEntries(campos.filter(c=>c.dataset.id).map(c=>[c.dataset.id,c.value.trim()])),
-      registro:campos.map((c,j)=>({onde:onde(c),n:c.value.length,...reg[j]})).filter(r=>r.i)}))))+":fim-dados"));
+      registro:linhas.map(([rot,r,n])=>({onde:rot,n,...r}))}))))+":fim-dados"));
   document.body.append(sec);
 }
 if(REGISTRO){const st=document.createElement("style");st.textContent=".reg td,.reg th{font-size:11px;height:auto;padding:1px 4px}#registro{min-height:0}#registro .dados{font:7px/1.2 ui-monospace,Menlo,monospace;color:#999;word-break:break-all}@media screen{#registro{display:none}}";document.head.append(st);}

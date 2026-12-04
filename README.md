@@ -14,15 +14,17 @@ o longo usa 40. A resposta do Transformer é lida na posição do M.
 - `ponderada.ipynb`: código original, 14 células de código executadas em ordem,
   saídas e mapas de atenção salvos.
 - `resultados.json`: produzido pela última célula dessa execução.
-- `caderno.html` e `caderno.pdf`: versão adaptada ao starter, cujos quadros usam
+- `caderno.html` e `caderno.pdf`: formulário ajustado de 04/12/2026, cujos quadros usam
   exclusivamente `resultados.json`. O PDF contém seis páginas de atividade e o registro.
 - `evidencias/`: auditoria, resultados dos testes e verificação em ambiente novo.
 
-**Pendência de aceitação:** o formulário original fornecido corresponde a outra
-arquitetura e outros experimentos. O caderno principal foi tecnicamente alinhado
-ao starter, mas não há confirmação do professor de que esta adaptação é aceita.
-O item 13 da avaliação não deve ser declarado aprovado sem essa confirmação ou
-uma versão correspondente fornecida pelo professor.
+O novo ZIP trouxe `caderno-ajustado.html`, revisto em 04/12/2026 para este starter:
+leitura no M, uma execução por condição, k definido pela matrícula e extensão
+escalar apenas teórica. Essa versão substitui a adaptação anterior. Foram
+preservados os enunciados, quadros e 34 identificadores `nb:` usados na correção.
+A incompatibilidade técnica entre formulário e notebook foi resolvida com o
+material atualizado. `evidencias/caderno-referencia.json` registra a origem e os
+hashes do arquivo recebido, além dos ajustes editoriais nos avisos de preenchimento.
 
 ## Instalação e testes
 
@@ -39,7 +41,7 @@ Em Linux/macOS, use `.venv/bin/python` no lugar de `.\.venv\Scripts\python.exe`.
 `requirements-lock.txt` registra as versões do ambiente Windows utilizado, incluindo
 ferramentas opcionais de exportação. A instalação básica exige apenas `requirements.txt`.
 
-Foram aprovados **31 testes: 20 fornecidos no ZIP e 11 adicionais**, sem falhas ou
+Foram aprovados **35 testes: 20 fornecidos no ZIP e 15 adicionais**, sem falhas ou
 testes ignorados. O checklist recebido menciona 21 testes fornecidos, mas os dois
 arquivos originais contêm 20; nenhum teste foi retirado ou reclassificado como original.
 O teste de aprendizado exige acurácia superior a 90% e passou.
@@ -114,8 +116,10 @@ Grupos sem amostras aparecem como `null`, sem valores inventados.
 ```
 
 A exportação usa Edge instalado. Para Chrome, acrescente `--canal chrome`.
-O gerador conserva os exercícios teóricos do formulário e substitui seus quadros
-experimentais pelos do starter. Os exemplos com token de leitura são explicitamente
+O gerador preenche o formulário ajustado sem substituir seus quadros experimentais.
+Os 34 campos experimentais são resolvidos diretamente por suas chaves em
+`resultados.json`; os 111 campos teóricos e as 10 respostas abertas também estão
+preenchidos. Os exemplos com token de leitura são explicitamente
 didáticos; não são atribuídos ao modelo entregue. A matrícula aparece na primeira
 página. O registro contabiliza somente as edições realizadas no navegador.
 
@@ -125,11 +129,24 @@ Auditoria reproduzível (substitua o argumento pelo caminho do ZIP recebido):
 .\.venv\Scripts\python.exe auditar_entrega.py --zip ponderada-abm-implementado.zip
 ```
 
+Para conferir também o formulário contra o ZIP atualizado, acrescente:
+`--caderno-zip drive-download-20261204T144215Z-1-001.zip`.
+
 O ZIP já estava implementado. A auditoria comprova igualdade com o material
 recebido, mas não comprova o estado de um starter anterior que não foi fornecido.
 Ela também verifica a identidade do código do notebook, ordem de execução,
-57 valores impressos versus JSON, mapas salvos e os 47 valores vinculados ao
-JSON no caderno. O PDF foi exportado e revisado visualmente.
+57 valores impressos versus JSON, mapas salvos e os 34 valores experimentais do
+caderno. Os mesmos 34 identificadores e valores foram extraídos do bloco de dados
+embutido no PDF e conferidos com o JSON. As 16 linhas do registro seguem o formato
+novo, com o tamanho das respostas e sem tempos de digitação inventados.
+O PDF foi exportado e suas sete páginas foram revisadas visualmente.
+
+## Arquivos para entrega
+
+Use `caderno.pdf`, `ponderada.ipynb`, `resultados.json` e os módulos do starter.
+`caderno.html` é a cópia editável. O caderno complementar é histórico opcional e
+não deve ser confundido com o caderno principal. Nenhum resultado complementar
+é usado para preencher o formulário ajustado.
 
 ## Experimentos complementares: fora da entrega principal
 

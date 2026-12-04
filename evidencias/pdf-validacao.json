@@ -1,0 +1,10 @@
+{
+  "paginas": 7,
+  "campos_nb": 34,
+  "dados_embutidos_conferem_com_json": true,
+  "linhas_registro": 16,
+  "campos_vazios": 0,
+  "layout_mobile_sem_rolagem_horizontal_da_pagina": true,
+  "valores_persistem_apos_recarregar": true,
+  "sha256_pdf": "91ad41cfeec75350a133e03c14d4f09e63201d3ca46815579095fc457ab8fad4"
+}

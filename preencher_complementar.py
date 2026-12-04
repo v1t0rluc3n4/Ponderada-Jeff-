@@ -92,7 +92,7 @@ def preencher():
                'consulta linear preserva essa média nas notas. Os símbolos são categorias sem '
                'distância numérica natural; embeddings livres não impõem essa restrição inicial.'],
     }
-    soup = BeautifulSoup((ROOT / 'caderno_base.html').read_text(encoding='utf-8'), 'html.parser')
+    soup = BeautifulSoup((ROOT / 'caderno_complementar_base.html').read_text(encoding='utf-8'), 'html.parser')
     soup.title.string = 'Transformer no abM - experimentos complementares'
     ajuste = soup.new_tag('style')
     ajuste.string = '@media print{.page{gap:1.7mm}.cab .grupo{font-size:11px}}'

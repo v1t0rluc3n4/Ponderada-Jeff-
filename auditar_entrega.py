@@ -13,11 +13,10 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent
 
 
-def auditar(zip_path):
+def auditar(zip_path, caderno_zip=None):
     evidencias = ROOT / 'evidencias'
     evidencias.mkdir(exist_ok=True)
     relatorio = {'referencia': Path(zip_path).name, 'arquivos': {}, 'pendencias': [
-        'Confirmar com o professor a aceitacao do formulario adaptado ao starter.',
         'O ZIP recebido ja estava implementado; nao comprova o estado do starter anterior a ele.',
     ]}
     with zipfile.ZipFile(zip_path) as z:
@@ -66,18 +65,32 @@ def auditar(zip_path):
             if v is not None and not any(token in k for token in ['params','comprimento','corte','perda_final']):
                 assert 0 <= v <= 1, k
     soup = BeautifulSoup((ROOT/'caderno.html').read_text(encoding='utf-8'),'html.parser')
-    campos = soup.select('[data-json]')
+    campos = soup.select('span.ans[data-id^="nb:"]')
     assert campos
     for e in campos:
         v = r
-        for key in e['data-json'].split('/'):
+        for key in e['data-id'][3:].split('/'):
             v = v[key]
         esperado = 'sem amostras' if v is None else str(v).replace('.',',')
-        assert e.get_text() == esperado, e['data-json']
+        assert e['data-resposta'] == esperado, e['data-id']
+    referencia = json.loads((evidencias/'caderno-referencia.json').read_text(encoding='utf-8'))
+    ids = [e['data-id'] for e in campos]
+    assert ids == referencia['campos_experimentais']
+    if caderno_zip:
+        with zipfile.ZipFile(caderno_zip) as z:
+            raw = z.read('caderno-ajustado.html')
+        assert hashlib.sha256(raw).hexdigest() == referencia['sha256_html_recebido']
+        original_html = BeautifulSoup(raw.decode('utf-8'), 'html.parser')
+        assert ids == [e['data-id'] for e in original_html.select('span.ans[data-id]')]
+        assert [e.get_text(' ',strip=True) for e in soup.select('h1,h2,.nb th')] == [
+            e.get_text(' ',strip=True) for e in original_html.select('h1,h2,.nb th')]
+        relatorio['caderno_conferido_com_novo_zip'] = True
     relatorio.update({'notebook_codigo_identico_ao_zip': True,
                        'celulas_executadas_em_ordem': len(code),
                        'valores_json_conferidos_com_notebook': valores,
                        'campos_caderno_conferidos_com_json': len(campos),
+                       'versao_caderno': referencia['versao'],
+                       'identificadores_originais_preservados': True,
                        'mapa_atencao_salvo': True})
     (evidencias/'auditoria.json').write_text(json.dumps(relatorio,indent=2,ensure_ascii=False),encoding='utf-8')
     print(json.dumps(relatorio,indent=2,ensure_ascii=False))
@@ -86,4 +99,6 @@ def auditar(zip_path):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--zip', required=True, help='Caminho do ZIP recebido, para comparacao independente')
-    auditar(parser.parse_args().zip)
+    parser.add_argument('--caderno-zip', help='ZIP de 04/12 com caderno-ajustado.html')
+    args = parser.parse_args()
+    auditar(args.zip, args.caderno_zip)

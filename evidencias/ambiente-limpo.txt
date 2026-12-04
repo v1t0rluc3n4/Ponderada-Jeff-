@@ -1,7 +1,3 @@
-Ambiente novo criado com python -m venv; instalado apenas requirements.txt.
-python -m pip check
-No broken requirements found.
-
 python -m pytest testes -q --junitxml=evidencias/testes-ambiente-limpo.xml
-...............................                                          [100%]
-31 passed in 8.31s
+...................................                                      [100%]
+35 passed in 7.54s
